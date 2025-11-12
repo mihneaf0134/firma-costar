@@ -1,0 +1,31 @@
+# Compiled files and packages from IntelliJ
+.idea/
+*.iml
+out/
+
+# Log files
+*.log
+*.log.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+### Backend - Java / Maven ###
+/backend/target/
+/backend/.mvn/
+/backend/pom.xml.tag
+/backend/pom.xml.releaseBackup
+/backend/pom.xml.versionsBackup
+/backend/pom.xml.next
+/backend/release.properties
+/backend/dependency-reduced-pom.xml
+/backend/buildNumber.properties
+
+### Frontend - Angular / Node ###
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/npm-debug.log*
+/frontend/yarn-error.log*
+/frontend/coverage/
