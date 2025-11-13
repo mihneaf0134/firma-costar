@@ -1,6 +1,5 @@
 # Compiled files and packages from IntelliJ
-.idea/*
-!.idea/runConfigurations/
+.idea/
 *.iml
 out/
 
