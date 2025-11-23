@@ -1,0 +1,222 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 10%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 90vh;
+
+  .hero-content {
+    flex: 1;
+    max-width: 600px;
+    z-index: 1;
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #2c3e50;
+      margin-bottom: 25px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+
+      .highlight {
+        color: #3f51b5;
+        display: inline-block;
+      }
+    }
+
+    p {
+      font-size: 1.25rem;
+      color: #546e7a;
+      margin-bottom: 45px;
+      line-height: 1.6;
+      max-width: 90%;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+
+      .large-btn {
+        padding: 8px 30px;
+        font-size: 1rem;
+        height: 50px;
+        border-radius: 25px;
+        &.mat-mdc-raised-button {
+          background-color: #4caf50 !important;
+          color: white !important;
+          box-shadow: 0 4px 6px rgba(76, 175, 80, 0.3);
+          &:hover {
+            background-color: #3f51b5 !important;
+            box-shadow: 0 6px 10px rgba(63, 81, 181, 0.4);
+          }
+        }
+        &.mat-mdc-outlined-button {
+          background-color: transparent !important;
+          color: #4caf50 !important;
+          border: 2px solid #4caf50 !important;
+          &:hover {
+            color: #3f51b5 !important;
+            border-color: #3f51b5 !important;
+            background-color: rgba(63, 81, 181, 0.05) !important;
+          }
+        }
+      }
+
+    }
+  }
+
+  .hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .huge-icon {
+
+      font-size: 300px;
+      width: 300px;
+      height: 300px;
+      color: #3f51b5;
+
+      background: white;
+      border-radius: 40px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(63, 81, 181, 0.2);
+    }
+  }
+}
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 50px;
+
+    .hero-content {
+      max-width: 100%;
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      p {
+        max-width: 100%;
+      }
+
+      .cta-buttons {
+        justify-content: center;
+      }
+    }
+  }
+}
+.process-section {
+  text-align: center;
+  padding: 60px 5%;
+  background-color: #fff;
+
+  h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: #777;
+    margin-bottom: 50px;
+  }
+  .steps-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .step-card {
+    width: 300px;
+    min-height: 250px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    .step-number {
+      background-color: #3f51b5;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin: 0 auto 20px auto;
+    }
+
+    h3 {
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+  }
+
+  .arrow {
+    font-size: 2rem;
+    color: #ccc;
+    margin-top: 100px;
+    @media (max-width: 900px) {
+      display: none;
+    }
+  }
+}
+.roles-section {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 60px 5%;
+  background-color: #f9f9f9;
+  flex-wrap: wrap;
+
+  .role-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+      color: #3f51b5;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    ul {
+      text-align: left;
+      padding-left: 20px;
+      color: #555;
+
+      li {
+        margin-bottom: 10px;
+        font-size: 1rem;
+      }
+    }
+  }
+}
