@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:latest
+    container_name: costarcontainerdb
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: bizflow_db
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
