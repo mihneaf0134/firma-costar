@@ -3,6 +3,9 @@ package com.proiect.backend.Controllers;
 
 import com.proiect.backend.Model.User;
 import com.proiect.backend.Repositories.UserRepository;
+import com.proiect.backend.Services.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,26 +14,30 @@ import java.util.List;
 @RequestMapping("/user")
 public class UserController {
 
-    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public UserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
-    @GetMapping
-    public List<User> getUsers()
+    @GetMapping("")
+    public ResponseEntity<List<User>> getUsers()
     {
-        List<User> Users = userRepository.findAll();
-
-        return Users;
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(userService.getUsers());
     }
 
-    @PostMapping("/{id}")
-    public User createUser(@PathVariable int id, @RequestBody User user)
+    @PostMapping("")
+    public ResponseEntity<User> createUser(@RequestBody User user)
     {
 
-        return userRepository.save(user);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
+    }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Integer id)
+    {
+        userService.deleteUser(id);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).build();
     }
 
 

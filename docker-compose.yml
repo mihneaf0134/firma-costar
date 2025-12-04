@@ -5,8 +5,8 @@ services:
     image: postgres:latest
     container_name: costarcontainerdb
     environment:
-      POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: student
       POSTGRES_DB: bizflow_db
     ports:
       - "5432:5432"
