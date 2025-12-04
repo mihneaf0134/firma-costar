@@ -1,10 +1,20 @@
 package com.proiect.backend.Model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "Users")
+@Table(name = "users")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class User {
 
     @Id
@@ -18,7 +28,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
-    private String hashed_pass;
+    private String hashedPass;
 
     @Column(nullable = false)
     private String firstName;
@@ -26,41 +36,16 @@ public class User {
     @Column(nullable = false)
     private String lastName;
 
-    private LocalDateTime created_at;
+    @Column(name = "created_at", updatable = false)
+    @CreationTimestamp
+    private LocalDateTime createdAt;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "type")
+    @JoinColumn(name = "type_id")
     private UserTypes type;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "company")
+    @JoinColumn(name = "company_id")
     private Company company;
 
-    // Getters and Setters
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
-
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
-
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    public String getHashed_pass() { return hashed_pass; }
-    public void setHashed_pass(String hashed_pass) { this.hashed_pass = hashed_pass; }
-
-    public String getFirstName() { return firstName; }
-    public void setFirstName(String firstName) { this.firstName = firstName; }
-
-    public String getLastName() { return lastName; }
-    public void setLastName(String lastName) { this.lastName = lastName; }
-
-    public LocalDateTime getCreated_at() { return created_at; }
-    public void setCreated_at(LocalDateTime created_at) { this.created_at = created_at; }
-
-    public UserTypes getType() { return type; }
-    public void setType(UserTypes type) { this.type = type; }
-
-    public Company getCompany() { return company; }
-    public void setCompany(Company company) { this.company = company; }
 }

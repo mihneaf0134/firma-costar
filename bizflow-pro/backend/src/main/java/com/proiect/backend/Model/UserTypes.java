@@ -1,9 +1,17 @@
 package com.proiect.backend.Model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "user_types")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserTypes {
 
     @Id
@@ -12,11 +20,4 @@ public class UserTypes {
 
     @Column(nullable = false, unique = true)
     private String type;
-
-    // Getters and Setters
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
-
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
 }

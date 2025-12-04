@@ -1,11 +1,22 @@
 package com.proiect.backend.Model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(
         name = "monthly_financial_records",
         uniqueConstraints = @UniqueConstraint(columnNames = {"company_id", "reporting_date"})
@@ -55,12 +66,16 @@ public class MonthlyFinancialRecord {
     private ReportStatus status = ReportStatus.DRAFT;
 
     private Boolean locked = false;
-    private LocalDateTime created_at = LocalDateTime.now();
-    private LocalDateTime updated_at = LocalDateTime.now();
+
+    @Column(name = "created_at", updatable = false)
+    @CreationTimestamp
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column(name = "updated_at")
+    @UpdateTimestamp
+    private LocalDateTime updatedAt = LocalDateTime.now();
 
     public BigDecimal getCostSavings() {
         return budgetedSpend.subtract(actualSpend);
     }
-
-    // Getters and Setters omitted for brevity
 }
