@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.scss',
 })
-export class ContactForm {
-
-}
+export class ContactFormComponent {}
