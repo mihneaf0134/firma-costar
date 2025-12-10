@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UsersManagement } from './users-management';
+import { UsersManagementComponent } from './users-management';
 
 describe('UsersManagement', () => {
-  let component: UsersManagement;
-  let fixture: ComponentFixture<UsersManagement>;
+  let component: UsersManagementComponent;
+  let fixture: ComponentFixture<UsersManagementComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UsersManagement]
+      imports: [UsersManagementComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(UsersManagement);
+    fixture = TestBed.createComponent(UsersManagementComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

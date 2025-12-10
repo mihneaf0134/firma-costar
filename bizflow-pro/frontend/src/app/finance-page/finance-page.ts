@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './finance-page.html',
   styleUrl: './finance-page.scss',
 })
-export class FinancePage {
+export class FinancePageComponent {
 
 }

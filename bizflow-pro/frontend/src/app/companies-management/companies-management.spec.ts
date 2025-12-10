@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CompaniesManagement } from './companies-management';
+import { CompaniesManagementComponent } from './companies-management';
 
 describe('CompaniesManagement', () => {
-  let component: CompaniesManagement;
-  let fixture: ComponentFixture<CompaniesManagement>;
+  let component: CompaniesManagementComponent;
+  let fixture: ComponentFixture<CompaniesManagementComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CompaniesManagement]
+      imports: [CompaniesManagementComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CompaniesManagement);
+    fixture = TestBed.createComponent(CompaniesManagementComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

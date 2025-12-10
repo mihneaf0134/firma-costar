@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './client-requests.html',
   styleUrl: './client-requests.scss',
 })
-export class ClientRequests {
+export class ClientRequestsComponent {
 
 }

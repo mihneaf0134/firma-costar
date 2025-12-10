@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './users-management.html',
   styleUrl: './users-management.scss',
 })
-export class UsersManagement {
+export class UsersManagementComponent {
 
 }

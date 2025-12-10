@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FinancePage } from './finance-page';
+import { FinancePageComponent } from './finance-page';
 
 describe('FinancePage', () => {
-  let component: FinancePage;
-  let fixture: ComponentFixture<FinancePage>;
+  let component: FinancePageComponent;
+  let fixture: ComponentFixture<FinancePageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FinancePage]
+      imports: [FinancePageComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FinancePage);
+    fixture = TestBed.createComponent(FinancePageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
