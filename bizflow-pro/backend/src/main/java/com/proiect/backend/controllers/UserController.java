@@ -1,9 +1,8 @@
-package com.proiect.backend.Controllers;
+package com.proiect.backend.controllers;
 
 
-import com.proiect.backend.Model.User;
-import com.proiect.backend.Repositories.UserRepository;
-import com.proiect.backend.Services.UserService;
+import com.proiect.backend.model.User;
+import com.proiect.backend.services.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

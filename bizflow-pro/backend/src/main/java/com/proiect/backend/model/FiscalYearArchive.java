@@ -1,4 +1,4 @@
-package com.proiect.backend.Model;
+package com.proiect.backend.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

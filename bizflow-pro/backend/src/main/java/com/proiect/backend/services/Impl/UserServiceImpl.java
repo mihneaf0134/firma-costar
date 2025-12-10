@@ -1,8 +1,8 @@
-package com.proiect.backend.Services.Impl;
+package com.proiect.backend.services.Impl;
 
-import com.proiect.backend.Model.User;
-import com.proiect.backend.Repositories.UserRepository;
-import com.proiect.backend.Services.UserService;
+import com.proiect.backend.model.User;
+import com.proiect.backend.repositories.UserRepository;
+import com.proiect.backend.services.UserService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

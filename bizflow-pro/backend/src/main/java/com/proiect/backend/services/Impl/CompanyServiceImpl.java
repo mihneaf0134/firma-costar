@@ -1,9 +1,9 @@
-package com.proiect.backend.Services.Impl;
+package com.proiect.backend.services.Impl;
 
 
-import com.proiect.backend.Model.Company;
-import com.proiect.backend.Repositories.CompanyRepository;
-import com.proiect.backend.Services.CompanyService;
+import com.proiect.backend.model.Company;
+import com.proiect.backend.repositories.CompanyRepository;
+import com.proiect.backend.services.CompanyService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -1,6 +1,6 @@
-package com.proiect.backend.Services;
+package com.proiect.backend.services;
 
-import com.proiect.backend.Model.Company;
+import com.proiect.backend.model.Company;
 
 import java.util.List;
 

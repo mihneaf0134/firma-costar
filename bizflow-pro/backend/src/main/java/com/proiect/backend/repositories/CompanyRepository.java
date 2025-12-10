@@ -1,14 +1,14 @@
-package com.proiect.backend.Repositories;
+package com.proiect.backend.repositories;
 
 
-import com.proiect.backend.Model.Company;
+import com.proiect.backend.model.Company;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface CompanyRepository extends JpaRepository<Company, Integer> {
-
-
-
-
+    Optional<Company> findByName(String name);
+    boolean existsByName(String name);
 }

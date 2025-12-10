@@ -1,10 +1,9 @@
-package com.proiect.backend.Controllers;
+package com.proiect.backend.controllers;
 
-import com.proiect.backend.Model.Company;
-import com.proiect.backend.Services.CompanyService;
+import com.proiect.backend.model.Company;
+import com.proiect.backend.services.CompanyService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
