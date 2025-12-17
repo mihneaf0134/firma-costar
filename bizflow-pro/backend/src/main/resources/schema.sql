@@ -14,7 +14,7 @@ CREATE TABLE Users (
 
 
 CREATE TABLE user_types (
-    id SERIAL PRIMARY KEY,
+    id INT PRIMARY KEY,
     type VARCHAR(100) UNIQUE NOT NULL,
 )
 
@@ -24,32 +24,26 @@ CREATE TABLE companies (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 )
 
--- 1. Create an ENUM for the status workflow
--- This enforces that the status can only be one of these three values.
+
 CREATE TYPE report_status AS ENUM ('DRAFT', 'SUBMITTED', 'VERIFIED');
 
--- 2. Update the existing Companies table
--- We need to know when their fiscal year starts (e.g., Jan = 1, April = 4)
+
 ALTER TABLE companies
     ADD COLUMN fiscal_year_start_month INT DEFAULT 1 CHECK (fiscal_year_start_month BETWEEN 1 AND 12);
 
--- 3. Create the Monthly Financial Records table
+
 CREATE TABLE monthly_financial_records (
                                            id SERIAL PRIMARY KEY,
                                            company_id INT NOT NULL,
 
-    -- The first day of the month being reported (e.g., '2023-11-01')
                                            reporting_date DATE NOT NULL,
                                            currency VARCHAR(3) DEFAULT 'USD',
 
-    -- Income
                                            revenue DECIMAL(15, 2) DEFAULT 0.00,
 
-    -- Expenses
                                            cogs DECIMAL(15, 2) DEFAULT 0.00, -- Cost of Goods Sold
                                            opex DECIMAL(15, 2) DEFAULT 0.00, -- Operating Expenses (Salaries, Rent, etc.)
 
-    -- Taxes
                                            tax_liability DECIMAL(15, 2) DEFAULT 0.00, -- Estimated tax owed
                                            taxes_paid DECIMAL(15, 2) DEFAULT 0.00,    -- Actual tax paid out
 
