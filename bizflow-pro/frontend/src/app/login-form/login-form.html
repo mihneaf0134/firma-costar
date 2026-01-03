@@ -5,10 +5,10 @@
 
     <form (ngSubmit)="onSubmit()" #form="ngForm" novalidate>
       <label for="username">Username</label>
-      <input type="text" id="username" name="username" required>
+      <input type="text" id="username" name="username" [(ngModel)]="loginData.username" required>
 
       <label for="password">Parola</label>
-      <input type="password" id="password" name="password" required>
+      <input type="password" id="password" name="password" [(ngModel)]="loginData.password" required>
 
       <button type="submit">Login</button>
     </form>
