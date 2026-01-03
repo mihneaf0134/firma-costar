@@ -21,8 +21,8 @@ export class LoginFormComponent {
 
   onSubmit(){
     const LoginDTO = {
-      userName: this.loginData.userName,
-      passWord: this.loginData.passWord,
+      email: this.loginData.userName,
+      password: this.loginData.passWord,
     };
     this.authService.login(LoginDTO).subscribe({
       error: (error: any) => {
