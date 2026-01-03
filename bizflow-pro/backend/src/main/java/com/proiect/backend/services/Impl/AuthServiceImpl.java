@@ -76,7 +76,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
                     newCompany.setName(userRegistrationDTO.getCompanyName().toUpperCase());
 
                     ResponseEntity<Company> response = restTemplate.postForEntity(
-                            "http://localhost:8080/company/",
+                            "http://localhost:8081/company/",
                             newCompany,
                             Company.class
                     );

@@ -3,7 +3,7 @@
     <h2>Autentificare</h2>
     <p class="subtitle">Bine ai revenit în BizFlow PRO</p>
 
-    <form>
+    <form (ngSubmit)="onSubmit()" #form="ngForm" novalidate>
       <label for="username">Username</label>
       <input type="text" id="username" name="username" required>
 
