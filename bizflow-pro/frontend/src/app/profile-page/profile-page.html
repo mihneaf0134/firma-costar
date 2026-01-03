@@ -1,0 +1,67 @@
+<div class="profile-container">
+  <h1 class="page-title">Setări Profil</h1>
+
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="profile-icon">email</mat-icon>
+      <mat-card-title>Schimbă adresa de email</mat-card-title>
+      <mat-card-subtitle>Actualizează adresa de email asociată contului tău</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Adresa de email</mat-label>
+        <input matInput type="email" [(ngModel)]="email" placeholder="exemplu@email.com">
+        <mat-icon matSuffix>mail</mat-icon>
+      </mat-form-field>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="updateEmail()">
+        <mat-icon>save</mat-icon>
+        Salvează Email
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="profile-icon">lock</mat-icon>
+      <mat-card-title>Schimbă parola</mat-card-title>
+      <mat-card-subtitle>Pentru securitate, folosește o parolă puternică</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Parola curentă</mat-label>
+        <input matInput [type]="hideCurrentPassword ? 'password' : 'text'" [(ngModel)]="currentPassword">
+        <button mat-icon-button matSuffix (click)="hideCurrentPassword = !hideCurrentPassword" type="button">
+          <mat-icon>{{ hideCurrentPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Parola nouă</mat-label>
+        <input matInput [type]="hideNewPassword ? 'password' : 'text'" [(ngModel)]="newPassword">
+        <button mat-icon-button matSuffix (click)="hideNewPassword = !hideNewPassword" type="button">
+          <mat-icon>{{ hideNewPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirmă parola nouă</mat-label>
+        <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" [(ngModel)]="confirmPassword">
+        <button mat-icon-button matSuffix (click)="hideConfirmPassword = !hideConfirmPassword" type="button">
+          <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="updatePassword()">
+        <mat-icon>vpn_key</mat-icon>
+        Schimbă Parola
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -7,6 +7,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class LoginResponseDTO {
     private String token;
+    private String email;
     private String username;
     private String firstName;
     private String lastName;

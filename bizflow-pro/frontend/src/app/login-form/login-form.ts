@@ -19,13 +19,25 @@ export class LoginFormComponent {
 
   constructor(private authService: AuthService) {}
 
-  onSubmit(){
+  onSubmit() {
     const LoginDTO = {
       email: this.loginData.username,
       password: this.loginData.password,
     };
+
     this.authService.login(LoginDTO).subscribe({
-      error: (error: any) => {
+      next: (loginResponse) => {
+        localStorage.setItem('username', loginResponse.username);
+        localStorage.setItem('email', loginResponse.email)
+        localStorage.setItem('firstName', loginResponse.firstName);
+        localStorage.setItem('lastName', loginResponse.lastName);
+        localStorage.setItem('role', loginResponse.role);
+
+        sessionStorage.setItem('token', loginResponse.token);
+
+        window.location.href = '/';
+      },
+      error: (error) => {
         console.error('Login error:', error);
       }
     });
