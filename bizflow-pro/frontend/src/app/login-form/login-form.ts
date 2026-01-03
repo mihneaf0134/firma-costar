@@ -13,16 +13,16 @@ import {HttpClientModule} from '@angular/common/http';
 })
 export class LoginFormComponent {
   loginData = {
-    userName: '',
-    passWord: '',
+    username: '',
+    password: '',
   }
 
   constructor(private authService: AuthService) {}
 
   onSubmit(){
     const LoginDTO = {
-      email: this.loginData.userName,
-      password: this.loginData.passWord,
+      email: this.loginData.username,
+      password: this.loginData.password,
     };
     this.authService.login(LoginDTO).subscribe({
       error: (error: any) => {

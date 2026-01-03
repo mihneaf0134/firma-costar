@@ -2,7 +2,9 @@ package com.proiect.backend.services.Impl;
 
 import com.proiect.backend.auth.PasswGen;
 import com.proiect.backend.auth.PasswHash;
+import com.proiect.backend.config.JwtUtils;
 import com.proiect.backend.converters.UserConverter;
+import com.proiect.backend.dto.LoginRequestDTO;
 import com.proiect.backend.dto.UserRegistrationDTO;
 import com.proiect.backend.model.Company;
 import com.proiect.backend.model.User;
@@ -25,14 +27,17 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
     private final CompanyRepository companyRepository;
     private final RestTemplate restTemplate;
     private final UserTypesRepository userTypesRepository;
+    private final JwtUtils jwtUtils;
 
-    public AuthServiceImpl(UserRepository userRepository, PasswGen passwGen, PasswHash passwHash, CompanyRepository companyRepository, RestTemplate restTemplate, UserTypesRepository userTypesRepository) {
+
+    public AuthServiceImpl(UserRepository userRepository, PasswGen passwGen, PasswHash passwHash, CompanyRepository companyRepository, RestTemplate restTemplate, UserTypesRepository userTypesRepository, JwtUtils jwtUtils) {
         this.userRepository = userRepository;
         this.passwGen = passwGen;
         this.passwHash = passwHash;
         this.companyRepository = companyRepository;
         this.restTemplate = restTemplate;
         this.userTypesRepository = userTypesRepository;
+        this.jwtUtils = jwtUtils;
     }
 
 
@@ -76,7 +81,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
                     newCompany.setName(userRegistrationDTO.getCompanyName().toUpperCase());
 
                     ResponseEntity<Company> response = restTemplate.postForEntity(
-                            "http://localhost:8081/company/",
+                            "http://localhost:8080/company/",
                             newCompany,
                             Company.class
                     );
@@ -100,5 +105,22 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
 
     }
 
+
+    public String login(LoginRequestDTO loginRequestDTO)
+    {
+
+        try {
+            User user = userRepository.findByUsernameOrEmail(loginRequestDTO.getEmail(), loginRequestDTO.getEmail());
+
+
+            if (!passwHash.checkPassword(loginRequestDTO.getPassword(), user.getHashedPass())) {
+                throw new RuntimeException("Invalid Password");
+            }
+
+            return jwtUtils.generateToken(user.getUsername(), user.getType().getType());
+        }catch (Exception e) {
+            throw new RuntimeException("User not found");
+        }
+    }
 }
 
