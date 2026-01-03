@@ -4,6 +4,7 @@
   align-items: center;
   min-height: 90vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
 }
 
 .contact-card {
@@ -15,38 +16,55 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-h2 {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 5px;
-}
+h2 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+.subtitle { text-align: center; color: #546e7a; margin-bottom: 25px; font-size: 0.9rem; }
 
-.subtitle {
-  text-align: center;
-  color: #546e7a;
-  margin-bottom: 25px;
-  font-size: 0.9rem;
-}
-
-label {
-  display: block;
-  margin-bottom: 5px;
-  color: #333;
-  font-weight: 600;
-}
+label { display: block; margin-bottom: 5px; color: #333; font-weight: 600; }
 
 input, select {
   width: 100%;
   padding: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 5px;
   border: 1px solid #ccc;
   border-radius: 5px;
   box-sizing: border-box;
 }
 
-input:focus, select:focus {
-  outline: none;
-  border-color: #3f51b5;
+
+.invalid-input {
+  border-color: #e74c3c !important;
+  background-color: #fdf2f2;
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+  margin-top: -2px;
+}
+
+
+.server-error {
+  color: #c0392b;
+  text-align: center;
+  background: #fadbd8;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 15px;
+  border: 1px solid #e6b0aa;
+}
+
+.success-message {
+  text-align: center;
+  .password-box {
+    background: #e8f5e9;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px dashed #4caf50;
+    margin: 15px 0;
+  }
 }
 
 button {
@@ -59,9 +77,13 @@ button {
   border-radius: 25px;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
 }
 
-button:hover {
-  background-color: #3f51b5;
+button:hover { background-color: #388e3c; }
+
+button.btn-disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+  opacity: 0.7;
 }

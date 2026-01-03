@@ -1,28 +1,60 @@
 <div class="contact-container">
   <div class="contact-card">
-    <h2>Contactează-ne</h2>
-    <p class="subtitle">Completează detaliile și te vom contacta rapid.</p>
 
-    <form>
-      <label>Nume</label>
-      <input type="text" name="name" required>
+    <h2>Înregistrare</h2>
+    <p class="subtitle">Completează detaliile pentru a primi contul.</p>
+
+    <div *ngIf="generatedPassword" class="success-message">
+      <h3>Cont creat cu succes!</h3>
+      <p>Parola ta generată este:</p>
+      <div class="password-box">{{ generatedPassword }}</div>
+      <p class="warning">Te rugăm să salvezi această parolă imediat.</p>
+      <button type="button" (click)="resetForm()">Înregistrează alt cont</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #form="ngForm" *ngIf="!generatedPassword" novalidate>
+
+      <label>Nume (de familie)</label>
+      <input type="text" name="name" [(ngModel)]="formData.name" required #nameField="ngModel"
+             [class.invalid-input]="nameField.invalid && nameField.touched">
+      <div *ngIf="nameField.invalid && nameField.touched" class="error-msg">
+        Numele este obligatoriu.
+      </div>
 
       <label>Prenume</label>
-      <input type="text" name="prenume" required>
+      <input type="text" name="prenume" [(ngModel)]="formData.prenume" required #prenumeField="ngModel"
+             [class.invalid-input]="prenumeField.invalid && prenumeField.touched">
+      <div *ngIf="prenumeField.invalid && prenumeField.touched" class="error-msg">
+        Prenumele este obligatoriu.
+      </div>
 
       <label>Email</label>
-      <input type="email" name="email" required>
+      <input type="email" name="email" [(ngModel)]="formData.email" required email #emailField="ngModel"
+             [class.invalid-input]="emailField.invalid && emailField.touched">
+      <div *ngIf="emailField.invalid && emailField.touched" class="error-msg">
+        <span *ngIf="emailField.errors?.['required']">Email-ul este obligatoriu.</span>
+        <span *ngIf="emailField.errors?.['email']">Format email invalid.</span>
+      </div>
 
       <label>Nume Companie</label>
-      <input type="text" name="company" required>
+      <input type="text" name="company" [(ngModel)]="formData.company" required #compField="ngModel"
+             [class.invalid-input]="compField.invalid && compField.touched">
+      <div *ngIf="compField.invalid && compField.touched" class="error-msg">
+        Numele companiei este obligatoriu.
+      </div>
 
       <label>Rol</label>
-      <select name="role" required>
+      <select name="role" [(ngModel)]="formData.role" required>
         <option value="director">Director</option>
         <option value="contabil">Contabil</option>
       </select>
 
-      <button type="submit">Trimite</button>
+      <button type="submit" [disabled]="form.invalid" [class.btn-disabled]="form.invalid">Creează Cont</button>
+
+      <p *ngIf="errorMessage" class="server-error">
+        {{ errorMessage }}
+      </p>
+
     </form>
   </div>
 </div>
