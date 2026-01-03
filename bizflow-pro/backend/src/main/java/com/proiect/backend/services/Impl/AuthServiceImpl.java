@@ -5,6 +5,7 @@ import com.proiect.backend.auth.PasswHash;
 import com.proiect.backend.config.JwtUtils;
 import com.proiect.backend.converters.UserConverter;
 import com.proiect.backend.dto.LoginRequestDTO;
+import com.proiect.backend.dto.LoginResponseDTO;
 import com.proiect.backend.dto.UserRegistrationDTO;
 import com.proiect.backend.model.Company;
 import com.proiect.backend.model.User;
@@ -12,6 +13,8 @@ import com.proiect.backend.model.UserTypes;
 import com.proiect.backend.repositories.CompanyRepository;
 import com.proiect.backend.repositories.UserRepository;
 import com.proiect.backend.repositories.UserTypesRepository;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -29,6 +32,8 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
     private final UserTypesRepository userTypesRepository;
     private final JwtUtils jwtUtils;
 
+    @Value("${port.tomcat}")
+    private String port;
 
     public AuthServiceImpl(UserRepository userRepository, PasswGen passwGen, PasswHash passwHash, CompanyRepository companyRepository, RestTemplate restTemplate, UserTypesRepository userTypesRepository, JwtUtils jwtUtils) {
         this.userRepository = userRepository;
@@ -73,6 +78,9 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
         user.setFirstName(userRegistrationDTO.getFirstName());
         user.setLastName(userRegistrationDTO.getLastName());
 
+
+
+
         Company company = companyRepository.findByName(userRegistrationDTO.getCompanyName().toUpperCase()).orElseGet(() ->
 
                 {
@@ -81,7 +89,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
                     newCompany.setName(userRegistrationDTO.getCompanyName().toUpperCase());
 
                     ResponseEntity<Company> response = restTemplate.postForEntity(
-                            "http://localhost:8081/company/",
+                            "http://localhost:"+ port + "/company/",
                             newCompany,
                             Company.class
                     );
@@ -106,7 +114,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
     }
 
 
-    public String login(LoginRequestDTO loginRequestDTO)
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO)
     {
 
         try {
@@ -117,7 +125,17 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
                 throw new RuntimeException("Invalid Password");
             }
 
-            return jwtUtils.generateToken(user.getUsername(), user.getType().getType());
+
+            String token = jwtUtils.generateToken(user.getUsername(), user.getType().getType());
+
+            return new LoginResponseDTO(
+                    token,
+                    user.getUsername(),
+                    user.getFirstName(),
+                    user.getLastName(),
+                    user.getType().getType()
+            );
+
         }catch (Exception e) {
             throw new RuntimeException("User not found");
         }
