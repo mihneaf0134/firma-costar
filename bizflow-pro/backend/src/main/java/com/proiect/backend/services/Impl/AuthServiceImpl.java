@@ -165,6 +165,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
 
             return new LoginResponseDTO(
                     token,
+                    user.getEmail(),
                     user.getUsername(),
                     user.getEmail(),
                     user.getFirstName(),

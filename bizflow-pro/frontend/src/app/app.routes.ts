@@ -7,6 +7,7 @@ import {CompaniesManagementComponent} from './companies-management/companies-man
 import {FinancePageComponent} from './finance-page/finance-page';
 import {UsersManagementComponent} from './users-management/users-management';
 import {InvoicesPageComponent} from './invoices-page/invoices-page';
+import {ProfilePageComponent} from './profile-page/profile-page';
 
 
 export const routes: Routes = [
@@ -17,5 +18,6 @@ export const routes: Routes = [
   { path:'companies-management', component: CompaniesManagementComponent },
   { path:'finance-page', component: FinancePageComponent },
   { path:'invoices-page', component: InvoicesPageComponent },
-  { path:'users-management', component: UsersManagementComponent }
+  { path:'users-management', component: UsersManagementComponent },
+  { path:'profile', component: ProfilePageComponent }
 ];

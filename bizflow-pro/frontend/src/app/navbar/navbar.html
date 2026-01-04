@@ -31,13 +31,13 @@
   <div class="user-actions">
     <button mat-button [matMenuTriggerFor]="userMenu" class="profile-btn">
       <mat-icon>account_circle</mat-icon>
-      <span class="username">Salut, Director!</span>
+      <span class="username">Salut, {{ firstName }}!</span>
       <mat-icon iconPositionEnd>expand_more</mat-icon>
     </button>
 
     <mat-menu #userMenu="matMenu">
-      <button mat-menu-item>Profil</button>
-      <button mat-menu-item>Deconectare</button>
+      <button mat-menu-item (click)="goToProfile()">Profil</button>
+      <button mat-menu-item (click)="logout()">Deconectare</button>
     </mat-menu>
 
     <button mat-icon-button>

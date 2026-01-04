@@ -15,7 +15,39 @@ export class AuthService {
   register(userData: any): Observable<string> {
     return this.http.post(this.apiUrl + environment.registerUri, userData, { responseType: 'text' });
   }
-  login(userData: any): Observable<string>{
-    return this.http.post(this.apiUrl + environment.loginUri, userData, {responseType: 'text'});
+  login(userData: any): Observable<{
+    token: string,
+    email: string,
+    username: string,
+    firstName: string,
+    lastName: string,
+    role: string,
+  }> {
+
+    return this.http.post<{
+      token: string,
+      email: string,
+      username: string,
+      firstName: string,
+      lastName: string,
+      role: string,
+    }>(this.apiUrl + environment.loginUri, userData);
+  }
+
+  logout(): void {
+    sessionStorage.removeItem('token');
+    localStorage.removeItem('email');
+    localStorage.removeItem('username');
+    localStorage.removeItem('firstName');
+    localStorage.removeItem('lastName');
+    localStorage.removeItem('role');
+  }
+
+  getFirstName(): string {
+    return localStorage.getItem('firstName') || 'Utilizator';
+  }
+
+  isLoggedIn(): boolean {
+    return !!sessionStorage.getItem('token');
   }
 }
