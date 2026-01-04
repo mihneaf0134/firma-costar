@@ -4,9 +4,7 @@ import com.proiect.backend.auth.PasswGen;
 import com.proiect.backend.auth.PasswHash;
 import com.proiect.backend.config.JwtUtils;
 import com.proiect.backend.converters.UserConverter;
-import com.proiect.backend.dto.LoginRequestDTO;
-import com.proiect.backend.dto.LoginResponseDTO;
-import com.proiect.backend.dto.UserRegistrationDTO;
+import com.proiect.backend.dto.*;
 import com.proiect.backend.model.Company;
 import com.proiect.backend.model.User;
 import com.proiect.backend.model.UserTypes;
@@ -19,6 +17,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -47,6 +47,56 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
 
 
 
+    public List<PendingRequestUserDTO> pendingRequestsFetch()
+    {
+
+        List<User> PendingUsers = userRepository.findByUsernameIsNull();
+
+        List<PendingRequestUserDTO> pendingRequestUserDTOS = new ArrayList<>();
+
+        for(User u : PendingUsers)
+        {
+            pendingRequestUserDTOS.add(new PendingRequestUserDTO(u.getEmail(),u.getFirstName(), u.getLastName(),u.getCompany().getName(),u.getType().getType()));
+        }
+
+        return pendingRequestUserDTOS;
+
+    }
+
+    public void AcceptDeny(AcceptOrDenyDTO acceptOrDenyDTO)
+    {
+
+        if(acceptOrDenyDTO.isOk()) {
+            String baseUsername = acceptOrDenyDTO.getEmail().substring(0, acceptOrDenyDTO.getEmail().indexOf("@"));
+            User user = userRepository.findByEmail(acceptOrDenyDTO.getEmail()).orElseThrow();
+
+
+            String username;
+            int maxAttempts = 1000;
+            int attempt = 0;
+
+            do {
+                int randomNum = (int) (Math.random() * 900) + 100;
+                username = baseUsername + randomNum;
+                attempt++;
+                if (attempt > maxAttempts) {
+                    throw new RuntimeException("Unable to generate unique username");
+                }
+            } while (userRepository.existsByUsername(username));
+
+            user.setUsername(username);
+
+            userRepository.save(user);
+
+        }
+        else {
+            userRepository.delete(userRepository.findByUsernameOrEmail(acceptOrDenyDTO.getEmail(),acceptOrDenyDTO.getEmail()));
+        }
+
+    }
+
+
+
     @Override
     public String register(UserRegistrationDTO userRegistrationDTO) {
 
@@ -57,22 +107,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
         User user = new User();
 
 
-        String baseUsername = userRegistrationDTO.getFirstName().toLowerCase();
-
-        String username;
-        int maxAttempts = 1000;
-        int attempt = 0;
-
-        do {
-            int randomNum = (int)(Math.random() * 900) + 100;
-            username = baseUsername + randomNum;
-            attempt++;
-            if (attempt > maxAttempts) {
-                throw new RuntimeException("Unable to generate unique username");
-            }
-        } while (userRepository.existsByUsername(username));
-
-        user.setUsername(username);
+        user.setUsername(null);
 
         user.setEmail(userRegistrationDTO.getEmail());
         user.setFirstName(userRegistrationDTO.getFirstName());
@@ -131,6 +166,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
             return new LoginResponseDTO(
                     token,
                     user.getUsername(),
+                    user.getEmail(),
                     user.getFirstName(),
                     user.getLastName(),
                     user.getType().getType()

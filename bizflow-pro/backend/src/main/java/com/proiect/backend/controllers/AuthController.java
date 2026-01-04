@@ -1,14 +1,15 @@
 package com.proiect.backend.controllers;
 
-import com.proiect.backend.dto.LoginRequestDTO;
-import com.proiect.backend.dto.LoginResponseDTO;
-import com.proiect.backend.dto.UserRegistrationDTO;
+import com.proiect.backend.dto.*;
+import com.proiect.backend.model.User;
 import com.proiect.backend.services.AuthService;
+import jakarta.websocket.server.PathParam;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -21,6 +22,26 @@ public class AuthController {
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
+
+
+    @GetMapping("/pending-requests")
+    public ResponseEntity<List<PendingRequestUserDTO>> pendingGET()
+    {
+
+        return ResponseEntity.ok(authService.pendingRequestsFetch());
+
+    }
+
+    @PostMapping("/accept_or_deny")
+    public ResponseEntity<?> acceptorden(@RequestBody AcceptOrDenyDTO acceptOrDenyDTO)
+    {
+
+        authService.AcceptDeny(acceptOrDenyDTO);
+
+        return ResponseEntity.ok().build();
+
+    }
+
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody UserRegistrationDTO dto)

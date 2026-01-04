@@ -28,7 +28,7 @@ public class UserTypeSeed {
 
         seed(0,"ADMIN");
         seed(1,"DIRECTOR");
-        seed(2,"CLIENT");
+        seed(2,"CONTABIL");
 
 
     }

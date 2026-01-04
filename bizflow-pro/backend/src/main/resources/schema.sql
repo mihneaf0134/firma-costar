@@ -41,55 +41,46 @@ CREATE TABLE monthly_financial_records (
 
                                            revenue DECIMAL(15, 2) DEFAULT 0.00,
 
-                                           cogs DECIMAL(15, 2) DEFAULT 0.00, -- Cost of Goods Sold
-                                           opex DECIMAL(15, 2) DEFAULT 0.00, -- Operating Expenses (Salaries, Rent, etc.)
+                                           cogs DECIMAL(15, 2) DEFAULT 0.00,
+                                           opex DECIMAL(15, 2) DEFAULT 0.00,
 
-                                           tax_liability DECIMAL(15, 2) DEFAULT 0.00, -- Estimated tax owed
-                                           taxes_paid DECIMAL(15, 2) DEFAULT 0.00,    -- Actual tax paid out
+                                           tax_liability DECIMAL(15, 2) DEFAULT 0.00,
+                                           taxes_paid DECIMAL(15, 2) DEFAULT 0.00,
 
-    -- Budget vs Actual (Crucial for your "Cost Savings" requirement)
                                            budgeted_spend DECIMAL(15, 2) DEFAULT 0.00,
                                            actual_spend DECIMAL(15, 2) DEFAULT 0.00,
 
-    -- Computed Column: Automatically calculates savings (Postgres 12+)
-    -- If using an older version, remove this line and calculate in code/view.
+
                                            cost_savings DECIMAL(15, 2) GENERATED ALWAYS AS (budgeted_spend - actual_spend) STORED,
 
-    -- Workflow Management
                                            status report_status DEFAULT 'DRAFT',
-                                           locked BOOLEAN DEFAULT FALSE, -- Set to TRUE when fiscal year is archived
+                                           locked BOOLEAN DEFAULT FALSE,
 
                                            created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
                                            updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
 
-    -- Relationships and Constraints
                                            FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE,
-    -- Ensures a company cannot have two records for the same month
                                            UNIQUE (company_id, reporting_date)
 );
 
--- 4. Create the Fiscal Year Archives table
--- This stores the "frozen" snapshots after a year is finished.
+
 CREATE TABLE fiscal_year_archives (
                                       id SERIAL PRIMARY KEY,
                                       company_id INT NOT NULL,
-                                      fiscal_year INT NOT NULL, -- e.g., 2024
+                                      fiscal_year INT NOT NULL,
 
-    -- Aggregated Data (Sum of the 12 monthly records)
                                       total_revenue DECIMAL(20, 2),
                                       total_spend DECIMAL(20, 2),
                                       total_savings DECIMAL(20, 2),
                                       net_profit DECIMAL(20, 2),
 
-    -- Audit Trail
-                                      is_audited BOOLEAN DEFAULT FALSE, -- Has the admin verified this year?
+                                      is_audited BOOLEAN DEFAULT FALSE,
                                       archived_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
 
                                       FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE,
                                       UNIQUE (company_id, fiscal_year)
 );
 
--- Indexing for performance
--- We often query by company and date range, so let's index those.
+
 CREATE INDEX idx_monthly_company_date ON monthly_financial_records(company_id, reporting_date);
 CREATE INDEX idx_monthly_status ON monthly_financial_records(status);

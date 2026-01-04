@@ -1,5 +1,6 @@
 package com.proiect.backend.dto;
 
+import com.proiect.backend.model.Company;
 import com.proiect.backend.model.ReportStatus;
 import lombok.Data;
 
@@ -9,7 +10,7 @@ import java.time.LocalDate;
 @Data
 public class FinancialRecordDTO {
     private Integer id;
-    private Integer companyId;
+    private Company company;
 
     private LocalDate reportingDate;
     private String currency;
@@ -24,6 +25,9 @@ public class FinancialRecordDTO {
     private BigDecimal budgetedSpend;
     private BigDecimal actualSpend;
     private BigDecimal costSavings;
+
+    private BigDecimal netProfit;
+
 
     private ReportStatus status;
     private Boolean locked;
