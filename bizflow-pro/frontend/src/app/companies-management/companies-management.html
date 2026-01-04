@@ -8,36 +8,37 @@
       </button>
     </div>
     <div class="table-wrapper">
-      <table>
-        <thead>
-        <tr>
-          <th>Id</th>
-          <th>Denumire</th>
-          <th>Data creării</th>
-          <th>Acțiuni</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-          <td>1</td>
-          <td>SC Alpha Consult SRL</td>
-          <td>12.05.2015</td>
-          <td class="actions">
-            <button class="action-btn edit-btn">Editează</button>
-            <button class="action-btn delete-btn">Șterge</button>
-          </td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>Beta Solutions SA</td>
-          <td>23.10.2020</td>
-          <td class="actions">
-            <button class="action-btn edit-btn">Editează</button>
-            <button class="action-btn delete-btn">Șterge</button>
-          </td>
-        </tr>
-        </tbody>
-      </table>
+      @if (isLoading) {
+        <p class="loading-message">Se încarcă...</p>
+      } @else if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      } @else if (companies.length === 0) {
+        <p class="empty-message">Nu există firme.</p>
+      } @else {
+        <table>
+          <thead>
+          <tr>
+            <th>Id</th>
+            <th>Denumire</th>
+            <th>Data creării</th>
+            <th>Acțiuni</th>
+          </tr>
+          </thead>
+          <tbody>
+          @for (company of companies; track company.id) {
+            <tr>
+              <td>{{ company.id }}</td>
+              <td>{{ company.name }}</td>
+              <td>{{ formatDate(company.createdAt) }}</td>
+              <td class="actions">
+                <button class="action-btn edit-btn">Editează</button>
+                <button class="action-btn delete-btn">Șterge</button>
+              </td>
+            </tr>
+          }
+          </tbody>
+        </table>
+      }
     </div>
 
   </div>

@@ -11,7 +11,7 @@ public class FinancialConverter {
 
         FinancialRecordDTO dto = new FinancialRecordDTO();
         dto.setId(record.getId());
-        dto.setCompanyId(record.getCompany() != null ? record.getCompany().getId() : null);
+        //dto.setCompanyId(record.getCompany() != null ? record.getCompany().getId() : null);
         dto.setReportingDate(record.getReportingDate());
         dto.setCurrency(record.getCurrency());
         dto.setRevenue(record.getRevenue());

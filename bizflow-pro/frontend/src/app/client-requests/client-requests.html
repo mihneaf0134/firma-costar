@@ -6,42 +6,41 @@
     </div>
 
     <div class="table-wrapper">
-      <table>
-        <thead>
-        <tr>
-          <th>Nume</th>
-          <th>Prenume</th>
-          <th>Email</th>
-          <th>Companie</th>
-          <th>Tip Cont Dorit</th>
-          <th>Acțiuni</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-          <td>Popescu</td>
-          <td>Vasile</td>
-          <td>v.popescu.com</td>
-          <td>Popescu SRL</td>
-          <td>Director</td>
-          <td class="actions">
-            <button class="action-btn accept-btn">Acceptă</button>
-            <button class="action-btn reject-btn">Refuză</button>
-          </td>
-        </tr>
-        <tr>
-          <td>Ionescu</td>
-          <td>Elena</td>
-          <td>e.ionescu.ro</td>
-          <td>Alpha Finance</td>
-          <td>Contabil</td>
-          <td class="actions">
-            <button class="action-btn accept-btn">Acceptă</button>
-            <button class="action-btn reject-btn">Refuză</button>
-          </td>
-        </tr>
-        </tbody>
-      </table>
+      @if (isLoading) {
+        <p class="loading-message">Se încarcă...</p>
+      } @else if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      } @else if (pendingRequests.length === 0) {
+        <p class="empty-message">Nu există cereri în așteptare.</p>
+      } @else {
+        <table>
+          <thead>
+          <tr>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>Email</th>
+            <th>Companie</th>
+            <th>Tip Cont Dorit</th>
+            <th>Acțiuni</th>
+          </tr>
+          </thead>
+          <tbody>
+          @for (request of pendingRequests; track request.email) {
+            <tr>
+              <td>{{ request.lastName }}</td>
+              <td>{{ request.firstName }}</td>
+              <td>{{ request.email }}</td>
+              <td>{{ request.companyName }}</td>
+              <td>{{ request.role }}</td>
+              <td class="actions">
+                <button class="action-btn accept-btn" (click)="acceptRequest(request.email)">Acceptă</button>
+                <button class="action-btn reject-btn" (click)="denyRequest(request.email)">Refuză</button>
+              </td>
+            </tr>
+          }
+          </tbody>
+        </table>
+      }
     </div>
   </div>
 </div>

@@ -5,10 +5,7 @@
     <p class="subtitle">Completează detaliile pentru a primi contul.</p>
 
     <div *ngIf="generatedPassword" class="success-message">
-      <h3>Cont creat cu succes!</h3>
-      <p>Parola ta generată este:</p>
-      <div class="password-box">{{ generatedPassword }}</div>
-      <p class="warning">Te rugăm să salvezi această parolă imediat.</p>
+      <h3>{{ generatedPassword }}</h3>
       <button type="button" (click)="resetForm()">Înregistrează alt cont</button>
     </div>
 

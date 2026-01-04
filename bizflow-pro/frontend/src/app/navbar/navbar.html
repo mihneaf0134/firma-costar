@@ -9,40 +9,51 @@
     <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
       Acasă
     </a>
-    <a mat-button routerLink="/companies-management" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-      Firme
-    </a>
-    <a mat-button routerLink="/users-management" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-      Utilizatori
-    </a>
-    <a mat-button routerLink="/client-requests" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-      Cereri clienți noi
-    </a>
-    <a mat-button routerLink="/finance-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-      Finanțe
-    </a>
-    <a mat-button routerLink="/invoices-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-      Plăți
-    </a>
+    @if (isAdmin) {
+      <a mat-button routerLink="/companies-management" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        Firme
+      </a>
+      <a mat-button routerLink="/users-management" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        Utilizatori
+      </a>
+      <a mat-button routerLink="/client-requests" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        Cereri clienți noi
+      </a>
+    }
+    @if (isLoggedIn && !isAdmin) {
+      <a mat-button routerLink="/finance-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        Finanțe
+      </a>
+      <a mat-button routerLink="/invoices-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        Plăți
+      </a>
+    }
   </nav>
 
   <span class="spacer"></span>
 
   <div class="user-actions">
-    <button mat-button [matMenuTriggerFor]="userMenu" class="profile-btn">
-      <mat-icon>account_circle</mat-icon>
-      <span class="username">Salut, {{ firstName }}!</span>
-      <mat-icon iconPositionEnd>expand_more</mat-icon>
-    </button>
+    @if (isLoggedIn) {
+      <button mat-button [matMenuTriggerFor]="userMenu" class="profile-btn">
+        <mat-icon>account_circle</mat-icon>
+        <span class="username">Salut, {{ firstName }}!</span>
+        <mat-icon iconPositionEnd>expand_more</mat-icon>
+      </button>
 
-    <mat-menu #userMenu="matMenu">
-      <button mat-menu-item (click)="goToProfile()">Profil</button>
-      <button mat-menu-item (click)="logout()">Deconectare</button>
-    </mat-menu>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="goToProfile()">Profil</button>
+        <button mat-menu-item (click)="logout()">Deconectare</button>
+      </mat-menu>
 
-    <button mat-icon-button>
-      <mat-icon>notifications</mat-icon>
-    </button>
+      <button mat-icon-button>
+        <mat-icon>notifications</mat-icon>
+      </button>
+    } @else {
+      <button mat-button (click)="goToLogin()" class="profile-btn">
+        <mat-icon>login</mat-icon>
+        <span>Autentificare</span>
+      </button>
+    }
   </div>
 
 </mat-toolbar>

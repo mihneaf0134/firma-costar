@@ -11,6 +11,7 @@ import com.proiect.backend.model.UserTypes;
 import com.proiect.backend.repositories.CompanyRepository;
 import com.proiect.backend.repositories.UserRepository;
 import com.proiect.backend.repositories.UserTypesRepository;
+import com.proiect.backend.services.EmailService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -31,11 +32,12 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
     private final RestTemplate restTemplate;
     private final UserTypesRepository userTypesRepository;
     private final JwtUtils jwtUtils;
+    private final EmailService emailService;
 
     @Value("${port.tomcat}")
     private String port;
 
-    public AuthServiceImpl(UserRepository userRepository, PasswGen passwGen, PasswHash passwHash, CompanyRepository companyRepository, RestTemplate restTemplate, UserTypesRepository userTypesRepository, JwtUtils jwtUtils) {
+    public AuthServiceImpl(UserRepository userRepository, PasswGen passwGen, PasswHash passwHash, CompanyRepository companyRepository, RestTemplate restTemplate, UserTypesRepository userTypesRepository, JwtUtils jwtUtils, EmailService emailService) {
         this.userRepository = userRepository;
         this.passwGen = passwGen;
         this.passwHash = passwHash;
@@ -43,6 +45,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
         this.restTemplate = restTemplate;
         this.userTypesRepository = userTypesRepository;
         this.jwtUtils = jwtUtils;
+        this.emailService = emailService;
     }
 
 
@@ -70,6 +73,8 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
             String baseUsername = acceptOrDenyDTO.getEmail().substring(0, acceptOrDenyDTO.getEmail().indexOf("@"));
             User user = userRepository.findByEmail(acceptOrDenyDTO.getEmail()).orElseThrow();
 
+            String normalPassword = passwGen.generatePassword(10);
+            String hashedPassword = passwHash.hashPassword(normalPassword);
 
             String username;
             int maxAttempts = 1000;
@@ -83,10 +88,19 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
                     throw new RuntimeException("Unable to generate unique username");
                 }
             } while (userRepository.existsByUsername(username));
-
+            
+            user.setHashedPass(hashedPassword);
             user.setUsername(username);
 
             userRepository.save(user);
+
+            String from = "george.cristian.slabu@gmail.com";
+            String to = user.getEmail();
+            String subject = "Your BizFlowPro Account Has Been Approved";
+            String htmlBody = "<p>Your account has been approved. Your username is: " + username + "</p>" +
+                    "<p>Your password is: " + normalPassword + "</p>";
+
+            emailService.sendHtmlMail(from, to, subject, htmlBody);
 
         }
         else {
@@ -144,7 +158,7 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
 
         userRepository.save(user);
 
-        return normalPassword;
+        return "Registration request submitted successfully.";
 
     }
 
@@ -167,7 +181,6 @@ public class AuthServiceImpl implements com.proiect.backend.services.AuthService
                     token,
                     user.getEmail(),
                     user.getUsername(),
-                    user.getEmail(),
                     user.getFirstName(),
                     user.getLastName(),
                     user.getType().getType()

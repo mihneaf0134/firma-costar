@@ -9,57 +9,47 @@
     </div>
 
     <div class="table-wrapper">
-      <table>
-        <thead>
-        <tr>
-          <th>Id</th>
-          <th>Username</th>
-          <th>Email</th>
-          <th>Parolă</th>
-          <th>Nume</th>
-          <th>Prenume</th>
-          <th>Dată intrare în sistem</th>
-          <th>Rol</th>
-          <th>Companie</th>
-          <th>Acțiuni</th>
-        </tr>
-        </thead>
-        <tbody>
-
-        <tr>
-          <td>1</td>
-          <td>ion.popescu</td>
-          <td>ion.popescu.ro</td>
-          <td>********</td>
-          <td>Popescu</td>
-          <td>Ion</td>
-          <td>2024-01-12</td>
-          <td>Contabil</td>
-          <td>Compania X</td>
-          <td class="actions">
-            <button class="action-btn edit-btn">Editează</button>
-            <button class="action-btn delete-btn">Șterge</button>
-          </td>
-        </tr>
-
-        <tr>
-          <td>2</td>
-          <td>maria.ionescu</td>
-          <td>maria.ionescu.ro</td>
-          <td>********</td>
-          <td>Ionescu</td>
-          <td>Maria</td>
-          <td>2024-02-03</td>
-          <td>Director</td>
-          <td>Firma Y</td>
-          <td class="actions">
-            <button class="action-btn edit-btn">Editează</button>
-            <button class="action-btn delete-btn">Șterge</button>
-          </td>
-        </tr>
-
-        </tbody>
-      </table>
+      @if (isLoading) {
+        <p class="loading-message">Se încarcă...</p>
+      } @else if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      } @else if (users.length === 0) {
+        <p class="empty-message">Nu există utilizatori.</p>
+      } @else {
+        <table>
+          <thead>
+          <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>Dată intrare în sistem</th>
+            <th>Rol</th>
+            <th>Companie</th>
+            <th>Acțiuni</th>
+          </tr>
+          </thead>
+          <tbody>
+          @for (user of users; track user.id) {
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.lastName }}</td>
+              <td>{{ user.firstName }}</td>
+              <td>{{ formatDate(user.createdAt) }}</td>
+              <td>{{ user.type?.type }}</td>
+              <td>{{ user.company?.name }}</td>
+              <td class="actions">
+                <button class="action-btn edit-btn">Editează</button>
+                <button class="action-btn delete-btn">Șterge</button>
+              </td>
+            </tr>
+          }
+          </tbody>
+        </table>
+      }
     </div>
 
   </div>

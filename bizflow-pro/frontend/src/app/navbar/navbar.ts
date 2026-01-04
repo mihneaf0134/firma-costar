@@ -24,17 +24,25 @@ import { AuthService } from '../services/auth.service';
 })
 export class NavbarComponent {
   firstName: string = '';
+  isAdmin: boolean = false;
+  isLoggedIn: boolean = false;
 
   constructor(private authService: AuthService, private router: Router) {
     this.firstName = this.authService.getFirstName();
+    this.isAdmin = this.authService.isAdmin();
+    this.isLoggedIn = this.authService.isLoggedIn();
   }
 
   goToProfile(): void {
     this.router.navigate(['/profile']);
   }
 
+  goToLogin(): void {
+    this.router.navigate(['/login-form']);
+  }
+
   logout(): void {
     this.authService.logout();
-    this.router.navigate(['/login-form']);
+    window.location.href = '/login-form';
   }
 }

@@ -47,6 +47,14 @@ export class AuthService {
     return localStorage.getItem('firstName') || 'Utilizator';
   }
 
+  getRole(): string {
+    return localStorage.getItem('role') || '';
+  }
+
+  isAdmin(): boolean {
+    return this.getRole().toLowerCase() === 'admin';
+  }
+
   isLoggedIn(): boolean {
     return !!sessionStorage.getItem('token');
   }
