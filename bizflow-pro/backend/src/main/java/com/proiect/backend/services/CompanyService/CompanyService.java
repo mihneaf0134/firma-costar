@@ -1,5 +1,6 @@
 package com.proiect.backend.services.CompanyService;
 
+import com.proiect.backend.dto.CompanyDTO.CompanyDTO;
 import com.proiect.backend.dto.CompanyDTO.CompanyUpdateDTO;
 import com.proiect.backend.model.Company;
 
@@ -7,12 +8,12 @@ import java.util.List;
 
 public interface CompanyService {
 
-    List<Company> getCompanies();
+    List<CompanyDTO> getCompanies();
 
-    Company createCompany(Company company);
+    CompanyDTO createCompany(CompanyDTO dto);
 
     void deleteCompany(String companyName);
 
-    Company updateCompany(CompanyUpdateDTO companyName);
+    CompanyDTO updateCompany(CompanyUpdateDTO companyUpdateDTO);
 
 }

@@ -1,110 +1,100 @@
-package com.proiect.backend.services.UserService;
+package com.proiect.backend.services.UserService; // Sau package ...services.UserService; verifică structura ta
 
 import com.proiect.backend.auth.PasswGen;
 import com.proiect.backend.auth.PasswHash;
+import com.proiect.backend.converters.UserConverter;
+import com.proiect.backend.dto.AuthDTO.UserRegistrationDTO;
+import com.proiect.backend.dto.UserDTO.UserDTO;
 import com.proiect.backend.dto.UserDTO.UserUpdateDTO;
 import com.proiect.backend.model.User;
 import com.proiect.backend.repositories.CompanyRepository;
 import com.proiect.backend.repositories.UserRepository;
+import com.proiect.backend.services.UserService.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-
 
     private final UserRepository userRepository;
     private final PasswHash passwHash;
     private final PasswGen passwGen;
     private final CompanyRepository companyRepository;
-
-    public UserServiceImpl(UserRepository userRepository, PasswHash passwHash, PasswGen passwGen, CompanyRepository companyRepository) {
-        this.userRepository = userRepository;
-        this.passwHash = passwHash;
-        this.passwGen = passwGen;
-        this.companyRepository = companyRepository;
-    }
-
+    private final UserConverter userConverter;
 
     @Override
-    public List<User> getUsers()
-    {
-        List<User> Users = userRepository.findAll();
-
-        return Users;
+    public List<UserDTO> getUsers() {
+        return userRepository.findAll().stream()
+                .map(userConverter::toDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public User createUser(User user)
-    {
+    public UserDTO createUser(UserRegistrationDTO dto) {
+        User user = userConverter.toEntity(dto);
 
-        return userRepository.save(user);
+        String rawPassword = (dto.getPassword() != null && !dto.getPassword().isEmpty())
+                ? dto.getPassword()
+                : passwGen.generatePassword(10);
 
+        user.setHashedPass(passwHash.hashPassword(rawPassword));
+
+        User savedUser = userRepository.save(user);
+
+        return userConverter.toDTO(savedUser);
     }
 
-
     @Override
-    public void deleteUserbyId(Integer id)
-    {
-        User user = userRepository.findById(id).orElseThrow();
-
-        userRepository.delete(user);
+    public void deleteUserbyId(Integer id) {
+        if (userRepository.existsById(id)) {
+            userRepository.deleteById(id);
+        } else {
+            throw new RuntimeException("User not found with id: " + id);
+        }
     }
 
     @Override
     public void deleteUserByEmailOrUser(String emailoruser) {
-
         User user = userRepository.findByUsernameOrEmail(emailoruser, emailoruser);
-
-
-        try {
-            userRepository.delete(user);
-        } catch (RuntimeException e) {
-            throw new RuntimeException("EROARE DELETE");
+        if (user == null) {
+            throw new RuntimeException("User not found");
         }
-
+        userRepository.delete(user);
     }
 
     @Override
-    public User updateUser(String emailoruser, String oldPassword, UserUpdateDTO userUpdateDTO) {
+    public UserDTO updateUser(String emailoruser, String oldPassword, UserUpdateDTO userUpdateDTO) {
 
-        User user = userRepository.findByUsernameOrEmail(emailoruser,emailoruser);
-
-        if(userUpdateDTO.getNewPassword() != null)
-        {
-            if(passwHash.checkPassword(oldPassword,user.getHashedPass()))
-            {
+        User user = userRepository.findByUsernameOrEmail(emailoruser, emailoruser);
+        if (user == null) {
+            throw new RuntimeException("User not found");
+        }
+        if (userUpdateDTO.getNewPassword() != null && !userUpdateDTO.getNewPassword().isEmpty()) {
+            if (passwHash.checkPassword(oldPassword, user.getHashedPass())) {
                 user.setHashedPass(passwHash.hashPassword(userUpdateDTO.getNewPassword()));
-            }
-            else {
+            } else {
                 throw new RuntimeException("Old Password is not your current password!");
             }
         }
-        if(userUpdateDTO.getNewUsername() != null)
-        {
-            if(userRepository.existsByUsername(userUpdateDTO.getNewUsername()))
-            {
+
+        if (userUpdateDTO.getNewUsername() != null && !userUpdateDTO.getNewUsername().isEmpty()) {
+            if (userRepository.existsByUsername(userUpdateDTO.getNewUsername())) {
                 throw new RuntimeException("That username already exists! Choose something else...");
-            }
-            else {
+            } else {
                 user.setUsername(userUpdateDTO.getNewUsername());
             }
         }
-        if(userUpdateDTO.getNewCompany() != null)
-        {
-            if(companyRepository.existsByName(userUpdateDTO.getNewCompany()))
-            {
-                user.setCompany(companyRepository.findByName(userUpdateDTO.getNewCompany()).orElseThrow());
-            }
-            else {
-                throw new RuntimeException("Compania respectiva nu exista!");
-            }
+
+        if (userUpdateDTO.getNewCompany() != null && !userUpdateDTO.getNewCompany().isEmpty()) {
+            user.setCompany(companyRepository.findByName(userUpdateDTO.getNewCompany())
+                    .orElseThrow(() -> new RuntimeException("Compania respectiva nu exista!")));
         }
 
-        return userRepository.save(user);
-
+        User savedUser = userRepository.save(user);
+        return userConverter.toDTO(savedUser);
     }
-
-
 }

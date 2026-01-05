@@ -1,8 +1,10 @@
 package com.proiect.backend.controllers;
 
+import com.proiect.backend.dto.CompanyDTO.CompanyDTO;
 import com.proiect.backend.dto.CompanyDTO.CompanyUpdateDTO;
-import com.proiect.backend.model.Company;
 import com.proiect.backend.services.CompanyService.CompanyService;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -11,45 +13,35 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/company")
+@RequestMapping("/api/companies")
+@CrossOrigin(origins = "http://localhost:4200")
+@RequiredArgsConstructor
 public class CompanyController {
 
     private final CompanyService companyService;
 
-
-    public CompanyController(CompanyService companyService) {
-        this.companyService = companyService;
+    @GetMapping
+    public ResponseEntity<List<CompanyDTO>> getCompanies() {
+        return ResponseEntity.ok(companyService.getCompanies());
     }
 
-    @GetMapping("")
-    public ResponseEntity<List<Company>> getCompanies()
-    {
-
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(companyService.getCompanies());
-
+    @PostMapping
+    public ResponseEntity<CompanyDTO> createCompany(@RequestBody CompanyDTO companyDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(companyService.createCompany(companyDTO));
     }
 
-
-    @PostMapping("")
-    public ResponseEntity<Company> postCompanies(@RequestBody Company company)
-    {
-        return ResponseEntity.status(HttpStatus.CREATED).body(companyService.createCompany(company));
-    }
 
     @PreAuthorize("hasAnyRole('DIRECTOR', 'ADMIN')")
-    @PatchMapping("")
-    public ResponseEntity<Company> updateCompany(@RequestBody CompanyUpdateDTO companyUpdateDTO)
-    {
+    @PatchMapping
+    public ResponseEntity<CompanyDTO> updateCompany(@RequestBody CompanyUpdateDTO companyUpdateDTO) {
         return ResponseEntity.ok(companyService.updateCompany(companyUpdateDTO));
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @DeleteMapping("")
-    public ResponseEntity<?> deleteCompany(@RequestBody String companyName)
-    {
+    @DeleteMapping
+    public ResponseEntity<Void> deleteCompany(@RequestBody String companyName) {
         companyService.deleteCompany(companyName);
         return ResponseEntity.ok().build();
     }
-
-
 }

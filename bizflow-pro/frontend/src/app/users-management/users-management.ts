@@ -50,7 +50,7 @@ export class UsersManagementComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.http.get<User[]>(this.apiUrl + 'user').subscribe({
+    this.http.get<User[]>(this.apiUrl + 'api/user').subscribe({
       next: (data) => {
         this.users = data.filter(user => user.username != null);
         this.isLoading = false;
