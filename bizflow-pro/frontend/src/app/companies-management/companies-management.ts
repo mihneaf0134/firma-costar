@@ -33,7 +33,7 @@ export class CompaniesManagementComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.http.get<Company[]>(this.apiUrl + 'company').subscribe({
+    this.http.get<Company[]>(this.apiUrl + 'companies').subscribe({
       next: (data) => {
         this.companies = data;
         this.isLoading = false;

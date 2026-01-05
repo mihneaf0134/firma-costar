@@ -34,7 +34,7 @@ export class ClientRequestsComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.http.get<PendingRequest[]>(this.apiUrl + 'api/auth/pending-requests').subscribe({
+    this.http.get<PendingRequest[]>(this.apiUrl + 'auth/pending-requests').subscribe({
       next: (data) => {
         this.pendingRequests = data;
         this.isLoading = false;
