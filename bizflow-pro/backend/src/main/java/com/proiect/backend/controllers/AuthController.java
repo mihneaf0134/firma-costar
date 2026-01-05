@@ -1,16 +1,12 @@
 package com.proiect.backend.controllers;
 
-import com.proiect.backend.dto.*;
-import com.proiect.backend.model.User;
-import com.proiect.backend.services.AuthService;
-import jakarta.websocket.server.PathParam;
+import com.proiect.backend.dto.AuthDTO.*;
+import com.proiect.backend.services.AuthService.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")

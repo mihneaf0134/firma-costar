@@ -1,4 +1,4 @@
-package com.proiect.backend.dto;
+package com.proiect.backend.dto.CompanyDTO;
 
 import com.proiect.backend.model.Company;
 import com.proiect.backend.model.ReportStatus;

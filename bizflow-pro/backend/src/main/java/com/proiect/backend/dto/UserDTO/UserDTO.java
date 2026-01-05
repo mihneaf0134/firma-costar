@@ -1,4 +1,4 @@
-package com.proiect.backend.dto;
+package com.proiect.backend.dto.UserDTO;
 
 import lombok.Data;
 import lombok.AllArgsConstructor;

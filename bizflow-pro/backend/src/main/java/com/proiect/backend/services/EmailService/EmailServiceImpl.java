@@ -1,6 +1,5 @@
-package com.proiect.backend.services.Impl;
+package com.proiect.backend.services.EmailService;
 
-import com.proiect.backend.services.EmailService;
 import com.sendgrid.*;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;

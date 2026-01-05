@@ -1,12 +1,10 @@
-package com.proiect.backend.services;
+package com.proiect.backend.services.AuthService;
 
-import com.proiect.backend.dto.*;
+import com.proiect.backend.dto.AuthDTO.*;
 
 import java.util.List;
 
 public interface AuthService {
-
-
 
     String register(UserRegistrationDTO userRegistrationDTO);
     LoginResponseDTO login(LoginRequestDTO loginRequestDTO);

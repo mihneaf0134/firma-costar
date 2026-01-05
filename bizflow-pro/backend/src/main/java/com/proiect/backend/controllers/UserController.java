@@ -1,11 +1,12 @@
 package com.proiect.backend.controllers;
 
 
+import com.proiect.backend.dto.UserDTO.UserUpdateCredDTO;
+import com.proiect.backend.dto.UserDTO.UserUpdateDTO;
 import com.proiect.backend.model.User;
-import com.proiect.backend.services.UserService;
+import com.proiect.backend.services.UserService.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,11 +35,28 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
     }
 
+    @PatchMapping("")
+    public ResponseEntity<User> updateUser(@RequestBody UserUpdateCredDTO userUpdateCredDTO)
+    {
+
+
+        return ResponseEntity.ok(userService.updateUser(userUpdateCredDTO.getEmail(),userUpdateCredDTO.getOldPassword(),userUpdateCredDTO.getUserUpdateDTO()));
+
+    }
+
+
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Integer id)
     {
-        userService.deleteUser(id);
+        userService.deleteUserbyId(id);
         return ResponseEntity.status(HttpStatus.ACCEPTED).build();
+    }
+
+    @DeleteMapping("")
+    public ResponseEntity<?> deleteUserByNameOrEmail(@RequestBody String emailoruser)
+    {
+        userService.deleteUserByEmailOrUser(emailoruser);
+        return ResponseEntity.ok().build();
     }
 
 

@@ -1,6 +1,6 @@
 package com.proiect.backend.converters;
 
-import com.proiect.backend.dto.CompanyDTO;
+import com.proiect.backend.dto.CompanyDTO.CompanyDTO;
 import com.proiect.backend.model.Company;
 import org.springframework.stereotype.Component;
 

@@ -1,6 +1,6 @@
 package com.proiect.backend.converters;
 
-import com.proiect.backend.dto.FinancialRecordDTO;
+import com.proiect.backend.dto.CompanyDTO.FinancialRecordDTO;
 import com.proiect.backend.model.MonthlyFinancialRecord;
 import org.springframework.stereotype.Component;
 

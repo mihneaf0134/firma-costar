@@ -1,4 +1,4 @@
-package com.proiect.backend.services;
+package com.proiect.backend.services.EmailService;
 
 public interface EmailService {
 

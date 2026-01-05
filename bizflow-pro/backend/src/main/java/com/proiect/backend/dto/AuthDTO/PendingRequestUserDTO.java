@@ -1,6 +1,5 @@
-package com.proiect.backend.dto;
+package com.proiect.backend.dto.AuthDTO;
 
-import com.proiect.backend.model.UserTypes;
 import lombok.Data;
 
 @Data

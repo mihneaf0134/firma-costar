@@ -1,4 +1,4 @@
-package com.proiect.backend.dto;
+package com.proiect.backend.dto.CompanyDTO;
 
 import lombok.Builder;
 import lombok.Data;

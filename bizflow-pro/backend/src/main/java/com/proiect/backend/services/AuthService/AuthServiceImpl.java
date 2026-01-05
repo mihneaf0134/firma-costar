@@ -1,18 +1,16 @@
-package com.proiect.backend.services.Impl;
+package com.proiect.backend.services.AuthService;
 
 import com.proiect.backend.auth.PasswGen;
 import com.proiect.backend.auth.PasswHash;
 import com.proiect.backend.config.JwtUtils;
-import com.proiect.backend.converters.UserConverter;
-import com.proiect.backend.dto.*;
+import com.proiect.backend.dto.AuthDTO.*;
 import com.proiect.backend.model.Company;
 import com.proiect.backend.model.User;
 import com.proiect.backend.model.UserTypes;
 import com.proiect.backend.repositories.CompanyRepository;
 import com.proiect.backend.repositories.UserRepository;
 import com.proiect.backend.repositories.UserTypesRepository;
-import com.proiect.backend.services.EmailService;
-import jakarta.validation.Valid;
+import com.proiect.backend.services.EmailService.EmailService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -23,7 +21,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class AuthServiceImpl implements com.proiect.backend.services.AuthService {
+public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final PasswGen passwGen;

@@ -1,7 +1,7 @@
 package com.proiect.backend.converters;
 
-import com.proiect.backend.dto.UserDTO;
-import com.proiect.backend.dto.UserRegistrationDTO;
+import com.proiect.backend.dto.UserDTO.UserDTO;
+import com.proiect.backend.dto.AuthDTO.UserRegistrationDTO;
 import com.proiect.backend.model.User;
 import org.springframework.stereotype.Component;
 
