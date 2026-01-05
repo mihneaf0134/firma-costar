@@ -48,7 +48,7 @@ export class ClientRequestsComponent implements OnInit {
   }
 
   acceptRequest(email: string): void {
-    this.http.post(this.apiUrl + 'api/auth/accept_or_deny', { email, ok: true }).subscribe({
+    this.http.post(this.apiUrl + 'auth/accept_or_deny', { email, ok: true }).subscribe({
       next: () => {
         this.pendingRequests = this.pendingRequests.filter(r => r.email !== email);
       },

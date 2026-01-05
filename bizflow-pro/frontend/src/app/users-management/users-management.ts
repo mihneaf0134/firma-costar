@@ -3,18 +3,6 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../environment';
 
-interface UserType {
-  id: number;
-  type: string;
-}
-
-interface Company {
-  id: number;
-  name: string;
-  createdAt: string;
-  fiscalYearStartMonth: number;
-}
-
 interface User {
   id: number;
   username: string;
@@ -23,8 +11,8 @@ interface User {
   firstName: string;
   lastName: string;
   createdAt: string;
-  type: UserType;
-  company: Company;
+  role: string;
+  companyName: string;
 }
 
 @Component({
