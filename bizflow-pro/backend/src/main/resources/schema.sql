@@ -84,3 +84,15 @@ CREATE TABLE fiscal_year_archives (
 
 CREATE INDEX idx_monthly_company_date ON monthly_financial_records(company_id, reporting_date);
 CREATE INDEX idx_monthly_status ON monthly_financial_records(status);
+
+CREATE TYPE invoice_status AS ENUM ('PAID', 'UNPAID');
+CREATE TABLE invoices (
+                          id SERIAL PRIMARY KEY,
+                          invoice_number VARCHAR(100) NOT NULL,
+                          issue_date DATE NOT NULL,
+                          amount DECIMAL(15, 2) NOT NULL,
+                          status invoice_status DEFAULT 'UNPAID',
+                          company_id INT,
+                          FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL,
+                          UNIQUE (invoice_number, company_id)
+);

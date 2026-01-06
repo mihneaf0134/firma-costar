@@ -1,0 +1,36 @@
+package com.proiect.backend.controllers;
+
+import com.proiect.backend.model.Invoice;
+import com.proiect.backend.repositories.InvoiceRepository;
+import com.proiect.backend.services.FinancialService.InvoiceService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/invoices")
+@CrossOrigin(origins = "http://localhost:4200")
+public class InvoiceController {
+    private final InvoiceService invoiceService;
+
+    public InvoiceController(InvoiceService invoiceService) {
+        this.invoiceService = invoiceService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Invoice>> getAllInvoices(@RequestParam Integer companyId) {
+        return ResponseEntity.ok(invoiceService.findByCompanyId(companyId));
+    }
+
+    @PostMapping
+    public ResponseEntity<Invoice> createInvoice(@RequestBody Invoice invoice) {
+        return ResponseEntity.ok(invoiceService.save(invoice));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteInvoice(@PathVariable Integer id) {
+        invoiceService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+}
