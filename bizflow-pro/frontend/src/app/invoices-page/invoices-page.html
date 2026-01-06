@@ -1,1 +1,48 @@
-<p>invoices-page works!</p>
+<div class="invoices-container">
+  <div class="invoices-card">
+
+    <div class="card-header">
+      <h2>Gestionare Facturi</h2>
+      <button class="add-button">
+        + Adaugă Factură
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Număr Factură</th>
+            <th>Dată</th>
+            <th>Sumă</th>
+            <th>Status</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>FISC-001</td>
+          <td>2024-11-25</td>
+          <td>1,200 RON</td>
+          <td class="status-paid">Plătită</td>
+          <td class="actions">
+            <button class="action-btn edit-btn">Editează</button>
+            <button class="action-btn delete-btn">Șterge</button>
+          </td>
+        </tr>
+        <tr>
+          <td>FISC-002</td>
+          <td>2024-12-01</td>
+          <td>3,500 RON</td>
+          <td class="status-unpaid">Neplătită</td>
+          <td class="actions">
+            <button class="action-btn edit-btn">Editează</button>
+            <button class="action-btn delete-btn">Șterge</button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
