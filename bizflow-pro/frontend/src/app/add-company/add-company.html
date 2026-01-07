@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Adaugă firmă nouă</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="companyForm" class="company-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Denumire firmă</mat-label>
+      <input matInput formControlName="name" placeholder="Ex: BizFlow HQ">
+      @if (companyForm.hasError('required', 'name') && companyForm.get('name')?.touched){
+        <mat-error>Numele este obligatoriu</mat-error>
+      }
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">
+    Anulează
+  </button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="companyForm.invalid">
+    Salvează
+  </button>
+</mat-dialog-actions>
