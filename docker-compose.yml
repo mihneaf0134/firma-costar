@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   db:
-    image: postgres:latest
+    image: postgres:16
     container_name: costarcontainerdb
     environment:
       POSTGRES_USER: postgres
@@ -10,5 +10,9 @@ services:
       POSTGRES_DB: bizflow_db
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
 
+volumes:
+  postgres_data:

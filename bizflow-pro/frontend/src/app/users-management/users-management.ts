@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '../environment';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { AuthService } from '../services/auth.service';
+import {AddUser} from '../add-user/add-user';
+
 
 interface User {
   id: number;
@@ -17,7 +20,12 @@ interface User {
 
 @Component({
   selector: 'app-users-management',
-  imports: [CommonModule],
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatDialogModule,
+    MatButtonModule
+  ],
   templateUrl: './users-management.html',
   styleUrl: './users-management.scss',
 })
@@ -26,9 +34,10 @@ export class UsersManagementComponent implements OnInit {
   isLoading = true;
   errorMessage = '';
 
-  private apiUrl = environment.apiUrl;
-
-  constructor(private http: HttpClient) {}
+  constructor(
+    private authService: AuthService,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
     this.loadUsers();
@@ -38,9 +47,9 @@ export class UsersManagementComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.http.get<User[]>(this.apiUrl + 'users').subscribe({
+    this.authService.getAllUsers().subscribe({
       next: (data) => {
-        this.users = data.filter(user => user.username != null);
+        this.users = data.filter((user: any) => user.email != null);
         this.isLoading = false;
       },
       error: (error) => {
@@ -51,7 +60,21 @@ export class UsersManagementComponent implements OnInit {
     });
   }
 
+  openAddUserDialog(): void {
+    const dialogRef = this.dialog.open(AddUser, {
+      width: '500px',
+      disableClose: true
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        this.loadUsers();
+      }
+    });
+  }
+
   formatDate(dateString: string): string {
+    if (!dateString) return '-';
     const date = new Date(dateString);
     return date.toLocaleDateString('ro-RO');
   }

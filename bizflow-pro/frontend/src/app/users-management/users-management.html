@@ -3,7 +3,7 @@
 
     <div class="card-header">
       <h2>Gestionare Utilizatori</h2>
-      <button class="add-button">
+      <button class="add-button" (click)="openAddUserDialog()">
         + Adaugă Utilizator
       </button>
     </div>
@@ -31,22 +31,22 @@
           </tr>
           </thead>
           <tbody>
-          @for (user of users; track user.id) {
-            <tr>
-              <td>{{ user.id }}</td>
-              <td>{{ user.username }}</td>
-              <td>{{ user.email }}</td>
-              <td>{{ user.lastName }}</td>
-              <td>{{ user.firstName }}</td>
-              <td>{{ formatDate(user.createdAt) }}</td>
-              <td>{{ user.role }}</td>
-              <td>{{ user.companyName }}</td>
-              <td class="actions">
-                <button class="action-btn edit-btn">Editează</button>
-                <button class="action-btn delete-btn">Șterge</button>
-              </td>
-            </tr>
-          }
+            @for (user of users; track user.id) {
+              <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.lastName }}</td>
+                <td>{{ user.firstName }}</td>
+                <td>{{ formatDate(user.createdAt) }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ user.companyName }}</td>
+                <td class="actions">
+                  <button class="action-btn edit-btn">Editează</button>
+                  <button class="action-btn delete-btn">Șterge</button>
+                </td>
+              </tr>
+            }
           </tbody>
         </table>
       }

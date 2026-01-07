@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>Adaugă utilizator nou</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="userForm" class="user-form-container">
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Prenume</mat-label>
+        <input matInput formControlName="firstName" placeholder="Ex: Ion">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nume</mat-label>
+        <input matInput formControlName="lastName" placeholder="Ex: Popescu">
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" placeholder="email@exemplu.com">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Parolă</mat-label>
+      <input matInput formControlName="password" type="password">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Companie</mat-label>
+      <input matInput formControlName="companyName" placeholder="Numele Companiei">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Rol</mat-label>
+      <mat-select formControlName="role">
+        <mat-option value="ADMIN">Administrator</mat-option>
+        <mat-option value="DIRECTOR">Director</mat-option>
+        <mat-option value="CONTABIL">Contabil</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Anulează</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="userForm.invalid">
+    Salvează
+  </button>
+</mat-dialog-actions>

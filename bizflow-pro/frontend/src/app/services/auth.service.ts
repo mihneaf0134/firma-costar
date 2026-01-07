@@ -12,6 +12,15 @@ export class AuthService {
 
   constructor(private http: HttpClient) { }
 
+  //pt add user
+  createUser(userData: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}auth/register`, userData, { responseType: 'text' });
+  }
+
+  getAllUsers(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}users`);
+  }
+
   register(userData: any): Observable<string> {
     return this.http.post(this.apiUrl + environment.registerUri, userData, { responseType: 'text' });
   }
