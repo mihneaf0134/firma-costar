@@ -1,0 +1,56 @@
+<h2 mat-dialog-title>Editează Raport Financiar</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="financeForm" class="finance-edit-form">
+
+    <!-- Data (Blocată sau vizibilă) -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Data Raportării</mat-label>
+      <input matInput type="date" formControlName="reportingDate">
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Venituri (Revenue)</mat-label>
+        <input matInput type="number" formControlName="revenue">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cost Bunuri (COGS)</mat-label>
+        <input matInput type="number" formControlName="cogs">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Cheltuieli Op. (OPEX)</mat-label>
+        <input matInput type="number" formControlName="opex">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Buget Planificat</mat-label>
+        <input matInput type="number" formControlName="budgetedSpend">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Taxe de Plătit</mat-label>
+        <input matInput type="number" formControlName="taxLiability">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Taxe Plătite</mat-label>
+        <input matInput type="number" formControlName="taxesPaid">
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Anulează</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="financeForm.invalid">
+    Salvează Modificările
+  </button>
+</mat-dialog-actions>

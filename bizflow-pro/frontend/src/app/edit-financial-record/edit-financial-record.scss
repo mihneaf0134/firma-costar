@@ -1,0 +1,20 @@
+.finance-edit-form {
+  padding-top: 10px;
+  min-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}

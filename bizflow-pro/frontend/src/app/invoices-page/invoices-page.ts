@@ -2,6 +2,8 @@ import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {environment} from '../environment';
 import {HttpClient} from '@angular/common/http';
+import {MatDialog, MatDialogModule} from '@angular/material/dialog';
+import {AddInvoice} from '../add-invoice/add-invoice';
 
 interface Invoice {
   id: number;
@@ -13,7 +15,7 @@ interface Invoice {
 @Component({
   selector: 'app-invoices-page',
   standalone:true,
-  imports: [CommonModule],
+  imports: [CommonModule,MatDialogModule],
   templateUrl: './invoices-page.html',
   styleUrl: './invoices-page.scss',
 })
@@ -24,7 +26,7 @@ export class InvoicesPageComponent implements OnInit{
 
   private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient,private dialog:MatDialog) {}
 
   ngOnInit(): void {
     this.loadInvoices();
@@ -53,5 +55,33 @@ export class InvoicesPageComponent implements OnInit{
 
   getStatusClass(status: string): string {
     return status === 'PAID' ? 'status-paid' : 'status-unpaid';
+  }
+
+  deleteInvoice(id: number): void {
+    if (confirm('Sigur doriți să ștergeți această factură?')) {
+      this.http.delete(`${this.apiUrl}invoices/${id}`).subscribe({
+        next: () => {
+          this.loadInvoices();
+        },
+        error: (err) => {
+          console.error('Eroare la ștergere:', err);
+          alert('Eroare la ștergerea facturii.');
+        }
+      });
+    }
+  }
+
+  openAddInvoiceDialog(invoice?:any) {
+    const dialogRef = this.dialog.open(AddInvoice, {
+      width: '400px',
+      disableClose: true,
+      data:invoice
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        this.loadInvoices();
+      }
+    });
   }
 }

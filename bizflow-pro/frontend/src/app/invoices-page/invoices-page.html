@@ -3,7 +3,7 @@
 
     <div class="card-header">
       <h2>Gestionare Facturi</h2>
-      <button class="add-button">
+      <button class="add-button" (click)="openAddInvoiceDialog()">
         + Adaugă Factură
       </button>
     </div>
@@ -38,8 +38,8 @@
                   </span>
                 </td>
                 <td class="actions">
-                  <button class="action-btn edit-btn">Editează</button>
-                  <button class="action-btn delete-btn">Șterge</button>
+                  <button class="action-btn edit-btn" (click)="openAddInvoiceDialog(invoice)">Editează</button>
+                  <button class="action-btn delete-btn" (click)="deleteInvoice(invoice.id)">Șterge</button>
                 </td>
               </tr>
             }

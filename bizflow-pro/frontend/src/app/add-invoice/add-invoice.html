@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editează Factura' : 'Adaugă Factură Nouă' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="invoiceForm" class="invoice-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Număr Factură</mat-label>
+      <input matInput formControlName="invoiceNumber">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Data Emiterii</mat-label>
+      <input matInput type="date" formControlName="issueDate">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Suma (RON)</mat-label>
+      <input matInput type="number" formControlName="amount">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="UNPAID">Neplătită</mat-option>
+        <mat-option value="PAID">Plătită</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Anulează</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="invoiceForm.invalid">
+    Salvează Factura
+  </button>
+</mat-dialog-actions>

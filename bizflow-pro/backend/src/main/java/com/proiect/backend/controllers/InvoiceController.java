@@ -25,13 +25,18 @@ public class InvoiceController {
     }
 
     @PostMapping
-    public ResponseEntity<Invoice> createInvoice(@RequestBody Invoice invoice) {
-        return ResponseEntity.ok(invoiceService.save(invoice));
+    public ResponseEntity<Invoice> createInvoice(@RequestBody Invoice invoice, Principal principal) {
+        return ResponseEntity.ok(invoiceService.save(invoice,principal.getName()));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteInvoice(@PathVariable Integer id) {
-        invoiceService.deleteById(id);
+    public ResponseEntity<?> deleteInvoice(@PathVariable Integer id,Principal principal) {
+        invoiceService.deleteById(id, principal.getName());
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Invoice> updateInvoice(@PathVariable Integer id, @RequestBody Invoice invoice, Principal principal) {
+        return ResponseEntity.ok(invoiceService.update(id, invoice, principal.getName()));
     }
 }
