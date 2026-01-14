@@ -32,7 +32,9 @@
               <td>{{ formatDate(company.createdAt) }}</td>
               <td class="actions">
                 <button class="action-btn edit-btn">Editează</button>
-                <button class="action-btn delete-btn">Șterge</button>
+                <button mat-raised-button class="action-btn delete-btn" (click)="deleteCompany(company)">
+                  Șterge
+                </button>
               </td>
             </tr>
           }

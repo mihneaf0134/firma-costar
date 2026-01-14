@@ -4,7 +4,7 @@
     <div class="card-header">
       <h2>Gestionare Utilizatori</h2>
       <button class="add-button" (click)="openAddUserDialog()">
-        + Adaugă Utilizator
+        + Adaugă utilizator
       </button>
     </div>
 
@@ -42,8 +42,13 @@
                 <td>{{ user.role }}</td>
                 <td>{{ user.companyName }}</td>
                 <td class="actions">
-                  <button class="action-btn edit-btn">Editează</button>
-                  <button class="action-btn delete-btn">Șterge</button>
+                  <button mat-raised-button class="action-btn edit-btn" >
+                    Editează
+                  </button>
+                  <button mat-raised-button class="action-btn delete-btn" (click)="deleteUser(user)">
+                    Șterge
+                  </button>
+
                 </td>
               </tr>
             }

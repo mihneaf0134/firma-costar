@@ -4,6 +4,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../services/auth.service';
 import {AddUser} from '../add-user/add-user';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 interface User {
@@ -36,7 +37,8 @@ export class UsersManagementComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -77,5 +79,19 @@ export class UsersManagementComponent implements OnInit {
     if (!dateString) return '-';
     const date = new Date(dateString);
     return date.toLocaleDateString('ro-RO');
+  }
+  deleteUser(user: User): void {
+    if (confirm(`Ești sigur că vrei să ștergi utilizatorul ${user.firstName} ${user.lastName}?`)) {
+      this.authService.deleteUser(user.id).subscribe({
+        next: () => {
+          this.snackBar.open('Utilizator șters cu succes!', 'Închide', { duration: 3000 });
+          this.loadUsers();
+        },
+        error: (err) => {
+          console.error(err);
+          this.snackBar.open('Eroare la ștergerea utilizatorului.', 'Închide', { duration: 3000 });
+        }
+      });
+    }
   }
 }

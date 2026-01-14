@@ -15,5 +15,6 @@ public interface CompanyService {
     void deleteCompany(String companyName);
 
     CompanyDTO updateCompany(CompanyUpdateDTO companyUpdateDTO);
+    void deleteCompanyById(Integer id);
 
 }

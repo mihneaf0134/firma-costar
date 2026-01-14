@@ -39,9 +39,9 @@ public class CompanyController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @DeleteMapping
-    public ResponseEntity<Void> deleteCompany(@RequestBody String companyName) {
-        companyService.deleteCompany(companyName);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCompany(@PathVariable Integer id) {
+        companyService.deleteCompanyById(id);
         return ResponseEntity.ok().build();
     }
 }

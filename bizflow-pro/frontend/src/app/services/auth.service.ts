@@ -67,4 +67,13 @@ export class AuthService {
   isLoggedIn(): boolean {
     return !!sessionStorage.getItem('token');
   }
+  deleteUser(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}users/${id}`);
+  }
+  updateUser(emailOrUser: string, updateData: any): Observable<any> {
+    return this.http.patch(`${this.apiUrl}api/users`, {
+      email: emailOrUser,
+      userUpdateDTO: updateData
+    });
+  }
 }

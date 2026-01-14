@@ -6,6 +6,7 @@ import com.proiect.backend.dto.CompanyDTO.CompanyUpdateDTO;
 import com.proiect.backend.model.Company;
 import com.proiect.backend.repositories.CompanyRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -40,6 +41,18 @@ public class CompanyServiceImpl implements CompanyService {
             companyRepository.delete(companyRepository.findByName(companyName).orElseThrow());
         } catch (RuntimeException e) {
             throw new RuntimeException("FIRMA NU POATE FI STEARSA DACA SUNT CONTABILI CARE LUCREAZA LA EA");
+        }
+    }
+    @Override
+    public void deleteCompanyById(Integer id) {
+        try {
+            if (companyRepository.existsById(id)) {
+                companyRepository.deleteById(id);
+            } else {
+                throw new RuntimeException("Compania nu există.");
+            }
+        } catch (DataIntegrityViolationException e) {
+            throw new RuntimeException("Nu poți șterge această companie! Mai există utilizatori sau date financiare asociate cu ea. Șterge-le pe acelea întâi.");
         }
     }
 

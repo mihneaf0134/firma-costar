@@ -5,6 +5,7 @@ import { environment } from '../environment';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { AddCompany } from '../add-company/add-company';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 interface Company {
   id: number;
@@ -16,7 +17,7 @@ interface Company {
 @Component({
   selector: 'app-companies-management',
   standalone: true,
-  imports: [CommonModule, MatDialogModule, MatButtonModule],
+  imports: [CommonModule, MatDialogModule, MatButtonModule,MatSnackBarModule],
   templateUrl: './companies-management.html',
   styleUrl: './companies-management.scss',
 })
@@ -27,7 +28,7 @@ export class CompaniesManagementComponent implements OnInit {
 
   private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient, private dialog: MatDialog) {}
+  constructor(private http: HttpClient, private dialog: MatDialog, private snackBar: MatSnackBar) {}
 
   ngOnInit(): void {
     this.loadCompanies();
@@ -48,6 +49,20 @@ export class CompaniesManagementComponent implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+  deleteCompany(company: Company): void {
+    if (confirm(`Ești sigur că vrei să ștergi firma ${company.name}?`)) {
+      this.http.delete(`${this.apiUrl}companies/${company.id}`).subscribe({
+        next: () => {
+          this.snackBar.open('Firma a fost ștearsă!', 'Închide', { duration: 3000 });
+          this.loadCompanies();
+        },
+        error: (err) => {
+          console.error(err);
+          this.snackBar.open('Eroare: Nu poți șterge firma (are date asociate sau nu ești Admin).', 'Închide', { duration: 3000 });
+        }
+      });
+    }
   }
 
   formatDate(dateString: string): string {
