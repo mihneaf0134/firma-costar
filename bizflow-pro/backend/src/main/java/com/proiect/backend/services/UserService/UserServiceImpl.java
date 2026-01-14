@@ -1,4 +1,4 @@
-package com.proiect.backend.services.UserService; // Sau package ...services.UserService; verifică structura ta
+package com.proiect.backend.services.UserService;
 
 import com.proiect.backend.auth.PasswGen;
 import com.proiect.backend.auth.PasswHash;
@@ -9,7 +9,7 @@ import com.proiect.backend.dto.UserDTO.UserUpdateDTO;
 import com.proiect.backend.model.User;
 import com.proiect.backend.repositories.CompanyRepository;
 import com.proiect.backend.repositories.UserRepository;
-import com.proiect.backend.services.UserService.UserService;
+import com.proiect.backend.services.EmailService.EmailService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +25,7 @@ public class UserServiceImpl implements UserService {
     private final PasswGen passwGen;
     private final CompanyRepository companyRepository;
     private final UserConverter userConverter;
+    private final EmailService emailService;
 
     @Override
     public List<UserDTO> getUsers() {
@@ -35,6 +36,10 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDTO createUser(UserRegistrationDTO dto) {
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            throw new RuntimeException("Un utilizator cu acest email există deja!");
+        }
+
         User user = userConverter.toEntity(dto);
 
         String rawPassword = (dto.getPassword() != null && !dto.getPassword().isEmpty())
@@ -44,6 +49,24 @@ public class UserServiceImpl implements UserService {
         user.setHashedPass(passwHash.hashPassword(rawPassword));
 
         User savedUser = userRepository.save(user);
+
+        try {
+            String from = "george.cristian.slabu@gmail.com";
+            String to = savedUser.getEmail();
+            String subject = "Cont creat în BizFlow PRO";
+
+            String htmlBody = "<h3>Salut, " + savedUser.getFirstName() + "!</h3>" +
+                    "<p>Un administrator ți-a creat un cont pe platforma BizFlow PRO.</p>" +
+                    "<p><b>Username/Email:</b> " + savedUser.getEmail() + "</p>" +
+                    "<p><b>Parola ta temporară:</b> " + rawPassword + "</p>" +
+                    "<p>Te rugăm să te loghezi și să îți schimbi parola.</p>";
+
+            emailService.sendHtmlMail(from, to, subject, htmlBody);
+            System.out.println("Email trimis cu succes către " + to);
+
+        } catch (Exception e) {
+            System.err.println("Nu s-a putut trimite emailul: " + e.getMessage());
+        }
 
         return userConverter.toDTO(savedUser);
     }
