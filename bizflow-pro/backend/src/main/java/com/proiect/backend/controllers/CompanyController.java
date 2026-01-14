@@ -32,7 +32,7 @@ public class CompanyController {
     }
 
 
-    @PreAuthorize("hasAnyRole('DIRECTOR', 'ADMIN')")
+    //@PreAuthorize("hasAnyRole('DIRECTOR', 'ADMIN')")
     @PatchMapping
     public ResponseEntity<CompanyDTO> updateCompany(@RequestBody CompanyUpdateDTO companyUpdateDTO) {
         return ResponseEntity.ok(companyService.updateCompany(companyUpdateDTO));

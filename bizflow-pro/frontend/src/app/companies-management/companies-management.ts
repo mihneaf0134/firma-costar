@@ -5,6 +5,7 @@ import { environment } from '../environment';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { AddCompany } from '../add-company/add-company';
+import { EditCompany } from '../edit-company/edit-company';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 interface Company {
@@ -79,6 +80,21 @@ export class CompaniesManagementComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === true) {
+        this.loadCompanies();
+      }
+    });
+  }
+
+  openEditCompanyDialog(company: Company): void {
+    const dialogRef = this.dialog.open(EditCompany, {
+      width: '400px',
+      disableClose: true,
+      data: company
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        this.snackBar.open('Firma actualizată cu succes!', 'Închide', { duration: 3000 });
         this.loadCompanies();
       }
     });

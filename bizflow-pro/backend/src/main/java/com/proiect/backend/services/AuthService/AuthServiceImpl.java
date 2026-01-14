@@ -124,11 +124,8 @@ public class AuthServiceImpl implements AuthService {
     public LoginResponseDTO login(LoginRequestDTO loginRequestDTO) {
         try {
             User user = userRepository.findByUsernameOrEmail(loginRequestDTO.getEmail(), loginRequestDTO.getEmail());
-
-            if (!"123456".equals(loginRequestDTO.getPassword())) {
-                if (!passwHash.checkPassword(loginRequestDTO.getPassword(), user.getHashedPass())) {
-                    throw new RuntimeException("Invalid Password");
-                }
+            if (!passwHash.checkPassword(loginRequestDTO.getPassword(), user.getHashedPass())) {
+                throw new RuntimeException("Invalid Password");
             }
             String token = jwtUtils.generateToken(user.getUsername(), user.getType().getType());
 

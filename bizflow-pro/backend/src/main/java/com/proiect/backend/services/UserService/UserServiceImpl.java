@@ -105,11 +105,7 @@ public class UserServiceImpl implements UserService {
         }
 
         if (userUpdateDTO.getNewUsername() != null && !userUpdateDTO.getNewUsername().isEmpty()) {
-            if (userRepository.existsByUsername(userUpdateDTO.getNewUsername())) {
-                throw new RuntimeException("That username already exists! Choose something else...");
-            } else {
-                user.setUsername(userUpdateDTO.getNewUsername());
-            }
+            user.setUsername(userUpdateDTO.getNewUsername());
         }
 
         if (userUpdateDTO.getNewCompany() != null && !userUpdateDTO.getNewCompany().isEmpty()) {

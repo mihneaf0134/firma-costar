@@ -4,6 +4,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../services/auth.service';
 import {AddUser} from '../add-user/add-user';
+import { EditUser } from '../edit-user/edit-user';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 
@@ -51,7 +52,7 @@ export class UsersManagementComponent implements OnInit {
 
     this.authService.getAllUsers().subscribe({
       next: (data) => {
-        this.users = data.filter((user: any) => user.email != null);
+        this.users = data.filter((user: any) => user.username != null);
         this.isLoading = false;
       },
       error: (error) => {
@@ -70,6 +71,21 @@ export class UsersManagementComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result === true) {
+        this.loadUsers();
+      }
+    });
+  }
+
+  openEditUserDialog(user: User): void {
+    const dialogRef = this.dialog.open(EditUser, {
+      width: '500px',
+      disableClose: true,
+      data: user
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === true) {
+        this.snackBar.open('Utilizator actualizat cu succes!', 'Închide', { duration: 3000 });
         this.loadUsers();
       }
     });

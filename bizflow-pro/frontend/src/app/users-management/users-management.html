@@ -42,7 +42,7 @@
                 <td>{{ user.role }}</td>
                 <td>{{ user.companyName }}</td>
                 <td class="actions">
-                  <button mat-raised-button class="action-btn edit-btn" >
+                  <button mat-raised-button class="action-btn edit-btn" (click)="openEditUserDialog(user)">
                     Editează
                   </button>
                   <button mat-raised-button class="action-btn delete-btn" (click)="deleteUser(user)">
