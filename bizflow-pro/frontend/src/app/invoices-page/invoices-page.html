@@ -31,8 +31,12 @@
               <tr>
                 <td>{{ invoice.invoiceNumber }}</td>
                 <td>{{ formatDate(invoice.issueDate) }}</td>
-                <td>{{ invoice.amount }} RON</td>
-                <td [class]="getStatusClass(invoice.status)">{{ invoice.status === 'PAID' ? 'Plătită' : 'Neplătită' }}</td>
+                <td>{{ invoice.amount | number:'1.2-2' }} RON</td>
+                <td>
+                  <span [class]="getStatusClass(invoice.status)">
+                    {{ invoice.status === 'PAID' ? 'Plătită' : 'Neplătită' }}
+                  </span>
+                </td>
                 <td class="actions">
                   <button class="action-btn edit-btn">Editează</button>
                   <button class="action-btn delete-btn">Șterge</button>

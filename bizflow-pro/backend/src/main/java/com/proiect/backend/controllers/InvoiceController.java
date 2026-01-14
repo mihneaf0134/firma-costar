@@ -6,6 +6,7 @@ import com.proiect.backend.services.FinancialService.InvoiceService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -19,8 +20,8 @@ public class InvoiceController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Invoice>> getAllInvoices(@RequestParam Integer companyId) {
-        return ResponseEntity.ok(invoiceService.findByCompanyId(companyId));
+    public ResponseEntity<List<Invoice>> getAllInvoices(Principal principal) {
+        return ResponseEntity.ok(invoiceService.getInvoicesByUsername(principal.getName()));
     }
 
     @PostMapping
