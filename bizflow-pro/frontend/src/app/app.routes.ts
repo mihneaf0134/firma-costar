@@ -8,6 +8,9 @@ import {FinancePageComponent} from './finance-page/finance-page';
 import {UsersManagementComponent} from './users-management/users-management';
 import {InvoicesPageComponent} from './invoices-page/invoices-page';
 import {ProfilePageComponent} from './profile-page/profile-page';
+import {ContactPageComponent} from './contact-page/contact-page';
+import {PrivacyPageComponent} from './privacy-page/privacy-page';
+import {TermsPageComponent} from './terms-page/terms-page';
 
 
 export const routes: Routes = [
@@ -19,5 +22,8 @@ export const routes: Routes = [
   { path:'finance-page', component: FinancePageComponent },
   { path:'invoices-page', component: InvoicesPageComponent },
   { path:'users-management', component: UsersManagementComponent },
-  { path:'profile', component: ProfilePageComponent }
+  { path:'profile', component: ProfilePageComponent },
+  { path: 'termeni-si-conditii', component: TermsPageComponent },
+  { path: 'confidentialitate', component: PrivacyPageComponent },
+  { path: 'contact', component: ContactPageComponent }
 ];

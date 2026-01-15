@@ -1,0 +1,44 @@
+.static-page-wrapper {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 80vh;
+  padding: 80px 10%;
+  display: flex;
+  justify-content: center;
+
+  .content-card {
+    background: white;
+    max-width: 900px;
+    width: 100%;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(63, 81, 181, 0.1);
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      padding-left: 20px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #3f51b5;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    p, li {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #546e7a;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      padding-left: 20px;
+      li { margin-bottom: 8px; }
+    }
+  }
+}
