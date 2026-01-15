@@ -20,7 +20,7 @@ public class AuthController {
         this.authService = authService;
     }
 
-    //@PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/pending-requests")
     public ResponseEntity<List<PendingRequestUserDTO>> pendingGET()
     {
@@ -29,7 +29,7 @@ public class AuthController {
 
     }
 
-    //@PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/accept_or_deny")
     public ResponseEntity<?> acceptordeny(@RequestBody AcceptOrDenyDTO acceptOrDenyDTO)
     {
