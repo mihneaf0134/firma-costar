@@ -24,11 +24,9 @@
       <a mat-button routerLink="/finance-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
         Finanțe
       </a>
-      @if (!isDirector) {
-        <a mat-button routerLink="/invoices-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-          Plăți
-        </a>
-      }
+      <a mat-button routerLink="/invoices-page" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        Plăți
+      </a>
     }
   </nav>
 

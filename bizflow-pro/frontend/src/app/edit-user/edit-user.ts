@@ -40,7 +40,6 @@ export class EditUser implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
-      role: ['', Validators.required],
       companyName: ['']
     });
   }

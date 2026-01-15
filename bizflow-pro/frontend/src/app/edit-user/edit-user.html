@@ -25,21 +25,10 @@
       </mat-form-field>
     </div>
 
-    <div class="form-row">
-      <mat-form-field appearance="outline">
-        <mat-label>Rol</mat-label>
-        <mat-select formControlName="role">
-          <mat-option value="Admin">Admin</mat-option>
-          <mat-option value="Director">Director</mat-option>
-          <mat-option value="Contabil">Contabil</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Companie</mat-label>
-        <input matInput type="text" formControlName="companyName">
-      </mat-form-field>
-    </div>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Companie</mat-label>
+      <input matInput type="text" formControlName="companyName">
+    </mat-form-field>
 
   </form>
 </mat-dialog-content>

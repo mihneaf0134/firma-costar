@@ -20,7 +20,7 @@ public class InvoiceController {
         this.invoiceService = invoiceService;
     }
 
-    @PreAuthorize("hasAuthority('ROLE_CONTABIL')")
+    @PreAuthorize("hasAnyAuthority('ROLE_CONTABIL', 'ROLE_DIRECTOR')")
     @GetMapping
     public ResponseEntity<List<Invoice>> getAllInvoices(Principal principal) {
         return ResponseEntity.ok(invoiceService.getInvoicesByUsername(principal.getName()));

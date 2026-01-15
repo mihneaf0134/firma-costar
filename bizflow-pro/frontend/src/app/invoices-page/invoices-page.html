@@ -3,9 +3,11 @@
 
     <div class="card-header">
       <h2>Gestionare Facturi</h2>
-      <button class="add-button" (click)="openAddInvoiceDialog()">
-        + Adaugă Factură
-      </button>
+      @if (!isDirector) {
+        <button class="add-button" (click)="openAddInvoiceDialog()">
+          + Adaugă Factură
+        </button>
+      }
     </div>
 
     <div class="table-wrapper">
@@ -23,7 +25,9 @@
             <th>Data</th>
             <th>Suma</th>
             <th>Status</th>
-            <th>Acțiuni</th>
+            @if (!isDirector) {
+              <th>Acțiuni</th>
+            }
           </tr>
           </thead>
           <tbody>
@@ -37,10 +41,12 @@
                     {{ invoice.status === 'PAID' ? 'Plătită' : 'Neplătită' }}
                   </span>
                 </td>
-                <td class="actions">
-                  <button class="action-btn edit-btn" (click)="openAddInvoiceDialog(invoice)">Editează</button>
-                  <button class="action-btn delete-btn" (click)="deleteInvoice(invoice.id)">Șterge</button>
-                </td>
+                @if (!isDirector) {
+                  <td class="actions">
+                    <button class="action-btn edit-btn" (click)="openAddInvoiceDialog(invoice)">Editează</button>
+                    <button class="action-btn delete-btn" (click)="deleteInvoice(invoice.id)">Șterge</button>
+                  </td>
+                }
               </tr>
             }
           </tbody>

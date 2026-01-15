@@ -6,6 +6,7 @@ import {EditFinancialRecord} from '../edit-financial-record/edit-financial-recor
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import {BaseChartDirective} from 'ng2-charts';
 import {ChartConfiguration, ChartType} from 'chart.js';
+import {AuthService} from '../services/auth.service';
 
 interface FinancialRecord{
   id: number;
@@ -40,6 +41,7 @@ export class FinancePageComponent implements OnInit{
   stats: DashboardStats | null = null;
   isLoading = true;
   errorMessage = '';
+  isDirector = false;
 
   // Chart configuration
   public lineChartType: ChartType = 'line';
@@ -78,7 +80,9 @@ export class FinancePageComponent implements OnInit{
   };
 
   private apiUrl = environment.apiUrl;
-  constructor(private http: HttpClient, private dialog:MatDialog) {}
+  constructor(private http: HttpClient, private dialog:MatDialog, private authService: AuthService) {
+    this.isDirector = this.authService.getRole().toLowerCase() === 'director';
+  }
 
   ngOnInit(): void {
     this.loadFinanceData();

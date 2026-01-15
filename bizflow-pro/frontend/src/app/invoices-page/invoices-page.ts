@@ -4,6 +4,7 @@ import {environment} from '../environment';
 import {HttpClient} from '@angular/common/http';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import {AddInvoice} from '../add-invoice/add-invoice';
+import {AuthService} from '../services/auth.service';
 
 interface Invoice {
   id: number;
@@ -23,10 +24,13 @@ export class InvoicesPageComponent implements OnInit{
   invoices: Invoice[] =[];
   isLoading = true;
   errorMessage = '';
+  isDirector = false;
 
   private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient,private dialog:MatDialog) {}
+  constructor(private http: HttpClient, private dialog: MatDialog, private authService: AuthService) {
+    this.isDirector = this.authService.getRole().toLowerCase() === 'director';
+  }
 
   ngOnInit(): void {
     this.loadInvoices();
