@@ -29,3 +29,4 @@ Thumbs.db
 /frontend/npm-debug.log*
 /frontend/yarn-error.log*
 /frontend/coverage/
+/frontend/package-lock.json

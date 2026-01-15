@@ -37,7 +37,7 @@ public class DataGeneratorController {
     }
 
     @PostMapping("/generate-data")
-    @PreAuthorize("hasAnyRole('DIRECTOR', 'CONTABIL', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_DIRECTOR', 'ROLE_CONTABIL', 'ROLE_ADMIN')")
     @Transactional
     public ResponseEntity<String> generateMockData(Principal principal) {
         String username = principal.getName();

@@ -26,11 +26,13 @@ export class NavbarComponent {
   firstName: string = '';
   isAdmin: boolean = false;
   isLoggedIn: boolean = false;
+  isDirector: boolean = false;
 
   constructor(private authService: AuthService, private router: Router) {
     this.firstName = this.authService.getFirstName();
     this.isAdmin = this.authService.isAdmin();
     this.isLoggedIn = this.authService.isLoggedIn();
+    this.isDirector = this.authService.getRole().toLowerCase() === 'director';
   }
 
   goToProfile(): void {

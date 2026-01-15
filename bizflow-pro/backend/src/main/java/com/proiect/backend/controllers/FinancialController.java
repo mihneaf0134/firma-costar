@@ -23,14 +23,14 @@ public class FinancialController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('DIRECTOR', 'CONTABIL', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_DIRECTOR', 'ROLE_CONTABIL', 'ROLE_ADMIN')")
     public ResponseEntity<List<FinancialRecordDTO>> getAllRecords(Principal principal) {
         // Principal.getName() automatically returns the username from the token
         return ResponseEntity.ok(financialService.getAllRecords(principal.getName()));
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('DIRECTOR', 'CONTABIL')")
+    @PreAuthorize("hasAnyAuthority('ROLE_DIRECTOR', 'ROLE_CONTABIL')")
     public ResponseEntity<FinancialRecordDTO> saveRecord(
             @RequestBody FinancialRecordDTO dto,
             Principal principal) {
@@ -38,7 +38,7 @@ public class FinancialController {
     }
 
     @GetMapping("/dashboard")
-    @PreAuthorize("hasAnyRole('DIRECTOR', 'CONTABIL', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_DIRECTOR', 'ROLE_CONTABIL', 'ROLE_ADMIN')")
     public ResponseEntity<DashboardStatsDTO> getDashboardStats(Principal principal) {
         return ResponseEntity.ok(financialService.getDashboardStatistics(principal.getName()));
     }

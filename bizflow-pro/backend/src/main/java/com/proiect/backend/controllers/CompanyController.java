@@ -32,13 +32,13 @@ public class CompanyController {
     }
 
 
-    //@PreAuthorize("hasAnyRole('DIRECTOR', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_DIRECTOR', 'ROLE_ADMIN')")
     @PatchMapping
     public ResponseEntity<CompanyDTO> updateCompany(@RequestBody CompanyUpdateDTO companyUpdateDTO) {
         return ResponseEntity.ok(companyService.updateCompany(companyUpdateDTO));
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCompany(@PathVariable Integer id) {
         companyService.deleteCompanyById(id);
