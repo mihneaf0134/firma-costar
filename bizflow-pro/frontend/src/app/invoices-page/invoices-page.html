@@ -35,7 +35,7 @@
               <tr>
                 <td>{{ invoice.invoiceNumber }}</td>
                 <td>{{ formatDate(invoice.issueDate) }}</td>
-                <td>{{ invoice.amount | number:'1.2-2' }} RON</td>
+                <td>{{ invoice.amount | number:'1.2-2' }} USD</td>
                 <td>
                   <span [class]="getStatusClass(invoice.status)">
                     {{ invoice.status === 'PAID' ? 'Plătită' : 'Neplătită' }}
